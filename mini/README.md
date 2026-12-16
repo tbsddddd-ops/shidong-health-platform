@@ -61,7 +61,7 @@ mini/
 
 1. 先启动后端（`main` 仓库的 `scripts\start.ps1`，默认 `http://localhost:8080`），并按需注册一个普通用户。若 8080 无法绑定（Windows 每次重启会重新分配 TCP 保留段，用 `netsh interface ipv4 show excludedportrange protocol=tcp` 查看），改用 `$env:SERVER_PORT='18080'` 启动，并同步修改下一步的地址。
 2. 用微信开发者工具导入本目录，AppID 使用 `wxba5db1eee0702c7e`。
-3. 配置后端地址：`config/env.js` 的 `DEFAULT_BASE_URL` 默认是 `http://127.0.0.1:8080`，适用于微信开发者工具模拟器。真机预览时不要修改已提交文件，在开发者工具控制台执行 `wx.setStorageSync('health_base_url', 'http://电脑局域网IP:8080')` 临时覆盖；`wx.removeStorageSync('health_base_url')` 可恢复默认。正式发布改为已备案 HTTPS 域名。
+3. 后端地址：`config/env.js` 的 `DEFAULT_BASE_URL` 已设为正式 HTTPS 地址 `https://api.shidongfit.online`。本地联调可在开发者工具控制台执行 `wx.setStorageSync('health_base_url', 'http://127.0.0.1:8080')` 临时覆盖，`wx.removeStorageSync('health_base_url')` 恢复正式地址。
 4. 勾选「不校验合法域名、web-view（业务域名）、TLS 版本以及 HTTPS 证书」。项目自带的 `project.private.config.json` 已写入 `urlCheck: false`，通常无需手动勾选；若该文件缺失或设置被覆盖，再在「详情 → 本地设置」里打开。开发和答辩演示阶段使用局域网直连，不涉及公网域名、备案与 HTTPS 上线。
 5. 编译后进入登录页，登录成功即进入健康看板。
 6. 可选：语音转文字依赖微信「同声传译」插件。在微信公众平台的「设置 → 第三方设置 → 插件管理」添加该插件，再把插件声明写入 `app.json` 的 `plugins` 节点。未添加插件时页面会自动隐藏麦克风按钮，不影响其他功能。

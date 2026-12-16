@@ -101,7 +101,7 @@ powershell -File scripts\package.ps1
 java -jar target\health-fitness-platform-1.0.0.jar
 ```
 
-微信小程序使用微信开发者工具导入 `mini/`，默认请求 `http://127.0.0.1:8080`；真机可通过 `health_base_url` storage 指向局域网或已备案 HTTPS 地址。
+微信小程序使用微信开发者工具导入 `mini/`，默认请求正式 HTTPS 地址 `https://api.shidongfit.online`；本地联调可通过 `health_base_url` storage 临时指向 `http://127.0.0.1:8080`。
 
 ## 文档
 

@@ -1,10 +1,7 @@
 // 开发与演示阶段：微信开发者工具需勾选「不校验合法域名、web-view（业务域名）、TLS 版本以及 HTTPS 证书」。
-// 仓库默认连接本机模拟器；真机预览时在控制台用 health_base_url 临时设置为电脑局域网地址，
-// 正式发布时改为已备案的 HTTPS 域名。
-// 端口说明：后端默认 8080。Windows 每次重启会重新分配 TCP 保留段
-// （netsh interface ipv4 show excludedportrange protocol=tcp 可查），8080 若落入保留段就无法绑定，
-// 此时用 SERVER_PORT 换端口启动，并把这里和防火墙放行规则一起改。
-const DEFAULT_BASE_URL = 'http://127.0.0.1:8080'
+// 正式版本默认请求已启用 HTTPS 的食动 API；本地联调可在开发者工具执行
+// wx.setStorageSync('health_base_url', 'http://127.0.0.1:8080') 临时覆盖。
+const DEFAULT_BASE_URL = 'https://api.shidongfit.online'
 
 export const BASE_URL = DEFAULT_BASE_URL
 

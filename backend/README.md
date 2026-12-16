@@ -98,7 +98,7 @@ java -jar target\health-fitness-platform-1.0.0.jar
 用户端功能（总览、饮食、运动、社区、我的与 AI 助手）由原生小程序承载，PC 端不提供这些页面。tabBar 为 **总览 / 饮食 / 运动 / 社区 / 我的**五项 C 风格图标 + 文字；AI 助手由首页主卡与悬浮入口进入，相机页从 AI 助手进入：
 
 1. 用微信开发者工具导入 `D:\STUDY\Poject\Capstone\mini`，AppID 使用 `wxba5db1eee0702c7e`。
-2. 后端地址在 `config/env.js` 的 `DEFAULT_BASE_URL`，仓库默认使用本机 `http://127.0.0.1:8080`。真机预览时，在开发者工具控制台执行 `wx.setStorageSync('health_base_url', 'http://电脑局域网IP:8080')` 临时覆盖（`wx.removeStorageSync('health_base_url')` 还原），不要把个人内网 IP 提交到公共仓库。
+2. 后端地址在 `config/env.js` 的 `DEFAULT_BASE_URL`，正式版本默认使用 `https://api.shidongfit.online`。本地模拟器联调时，在开发者工具控制台执行 `wx.setStorageSync('health_base_url', 'http://127.0.0.1:8080')` 临时覆盖（`wx.removeStorageSync('health_base_url')` 恢复正式地址）。
 3. 勾选「不校验合法域名、web-view（业务域名）、TLS 版本以及 HTTPS 证书」。项目自带的 `project.private.config.json` 已写入 `urlCheck: false`，通常情况下无需手动勾选；若该文件缺失或设置被覆盖，再在「详情 → 本地设置」里手动打开。开发与答辩演示阶段使用局域网直连，不涉及公网域名与 HTTPS。
 4. 编译后进入登录页（启动前置页，不在 tabBar 内），用自行注册的普通账号登录，登录成功后进入健康看板。
 5. 语音转文字依赖微信「同声传译」插件，添加后把声明写入 `app.json` 的 `plugins` 节点；未添加时输入栏自动隐藏麦克风按钮。拍照需在公众平台「用户隐私保护指引」中声明摄像头用途。

@@ -1,0 +1,37 @@
+.login-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  padding: 360rpx 30rpx calc(36rpx + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: #0B1012;
+  box-sizing: border-box;
+}
+.login-page-register { justify-content: flex-start; }
+.login-hero { position: absolute; left: 0; right: 0; top: 0; height: 430rpx; overflow: hidden; }
+.login-hero-image { width: 100%; height: 100%; }
+.login-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,16,18,.18) 0%, rgba(11,16,18,.36) 42%, #0B1012 100%); }
+.login-hero-copy { position: absolute; left: 30rpx; right: 30rpx; bottom: 38rpx; }
+.brand-mark { display: flex; align-items: center; justify-content: center; width: 74rpx; height: 74rpx; margin-bottom: 17rpx; border-radius: 20rpx; color: #0B1012; background: #C7F464; box-shadow: 0 0 28rpx rgba(199,244,100,.2); font-size: 35rpx; font-weight: 800; }
+.login-hero .page-title { display: block; color: #F3F7F4; font-size: 54rpx; line-height: 1.1; letter-spacing: -1rpx; font-weight: 750; }
+.login-hero .page-desc { display: block; max-width: 620rpx; margin-top: 10rpx; color: #B4C1BB; font-size: 23rpx; line-height: 1.55; }
+.login-group { position: relative; z-index: 1; overflow: hidden; padding: 14rpx 22rpx 24rpx; border: 1rpx solid #26343A; border-radius: 20rpx; background: #11191D; box-shadow: 0 18rpx 48rpx rgba(0,0,0,.38); }
+.mode-switch { display: flex; padding: 5rpx; border: 1rpx solid #26343A; border-radius: 13rpx; background: #182328; }
+.mode-item { display: flex; flex: 1; align-items: center; justify-content: center; min-height: 88rpx; border-radius: 9rpx; color: #8C9B95; font-size: 25rpx; text-align: center; }
+.mode-active { color: #0B1012; background: #C7F464; font-weight: 700; }
+.login-field { padding-top: 20rpx; }
+.login-field .field-label { display: block; margin: 0 0 8rpx 4rpx; color: #8C9B95; font-size: 23rpx; }
+.login-field .field-input { border-color: #26343A; color: #F3F7F4; background: #182328; }
+.submit { width: 100%; margin-top: 22rpx; min-height: 92rpx; border-color: #C7F464; color: #0B1012; background: #C7F464; box-shadow: 0 0 28rpx rgba(199,244,100,.16); }
+.code-row { display: flex; align-items: center; gap: 12rpx; }
+.code-row .field-input { flex: 1; min-width: 0; }
+.code-button { flex: none; min-width: 190rpx; width: auto; min-height: 88rpx; margin: 0; padding: 0 18rpx; font-size: 23rpx; }
+.auth-links { display: flex; justify-content: center; margin-top: 18rpx; color: #C7F464; font-size: 23rpx; }
+.wechat-btn { width: 100%; margin-top: 18rpx; min-height: 88rpx; border-color: #26343A; color: #F3F7F4; background: #182328; box-shadow: none; }
+.login-page .submit, .login-page .wechat-btn { width: 100%; margin-left: 0; margin-right: 0; }
+.login-network, .login-hint, .login-admin { display: block; color: #8C9B95; font-size: 22rpx; line-height: 1.55; text-align: center; }
+.login-network { margin-top: 22rpx; padding: 14rpx 18rpx; border: 1rpx solid #59402A; border-radius: 12rpx; color: #FFD09A; background: #302216; }
+.login-hint { margin-top: 8rpx; }
+.login-admin { margin-top: 26rpx; color: #66756F; font-size: 20rpx; }

@@ -1,0 +1,243 @@
+<view class="page-body fitness-page">
+  <view class="loading-mask" wx:if="{{loading}}">正在加载健身数据…</view>
+
+  <view class="page-head">
+    <text class="page-title">运动</text>
+    <text class="page-desc">安排训练计划，记录运动与身体恢复情况。</text>
+  </view>
+
+  <view class="fitness-primary">
+    <button class="btn btn-primary btn-block" hover-class="btn-pressed" bindtap="openRecord">记录一次训练</button>
+    <text class="fitness-hint">消耗与恢复评分会根据运动和身体反馈自动汇总。</text>
+  </view>
+
+  <view class="card fitness-suggestion">
+    <view class="card-head">
+      <view>
+        <text class="kicker">目标化建议</text>
+        <text class="card-title">生成每周运动方案</text>
+        <text class="card-caption">结合增肌 / 减脂 / 维持、活动水平与近期恢复状态</text>
+      </view>
+    </view>
+    <button class="btn btn-block" loading="{{suggestionLoading}}" disabled="{{suggestionLoading}}" bindtap="openPlanSuggestion">生成目标方案</button>
+  </view>
+
+  <view class="card fitness-plan">
+    <view class="card-head">
+      <view>
+        <text class="kicker">按星期安排</text>
+        <text class="card-title">健身计划</text>
+        <text class="card-caption">增肌 / 减脂 / 维持目标会据此给出运动方案建议</text>
+      </view>
+      <text class="tag">{{plan.length}} 项</text>
+    </view>
+    <view class="empty" wx:if="{{!plan.length}}">尚未制定健身计划，点击“添加计划项”开始。</view>
+    <view class="list-item" wx:for="{{plan}}" wx:key="key">
+      <view class="item-row">
+        <view class="record-main">
+          <text class="item-title">{{item.dayOfWeek}} · {{item.exerciseName}}</text>
+          <text class="item-sub">{{item.durationMinutes}} 分钟 · 强度 {{item.intensityLabel}}</text>
+        </view>
+      </view>
+      <view class="btn-row record-actions">
+        <button class="btn btn-mini btn-ghost" data-index="{{index}}" bindtap="openPlanItem">编辑</button>
+        <button class="btn btn-mini btn-ghost danger" data-index="{{index}}" bindtap="removePlanItem">删除</button>
+      </view>
+    </view>
+    <view class="btn-row plan-actions">
+      <button class="btn btn-mini" bindtap="openPlanItem">添加计划项</button>
+      <button class="btn btn-mini" loading="{{savingPlan}}" disabled="{{savingPlan}}" bindtap="savePlan">保存计划</button>
+    </view>
+  </view>
+
+  <view class="card fitness-weekly">
+    <view class="card-head">
+      <view>
+        <text class="card-title">本周恢复反馈</text>
+        <text class="card-caption">结合自觉运动强度、肌肉酸痛与睡眠时长评估</text>
+      </view>
+    </view>
+    <view class="energy">
+      <view class="energy-item energy-primary">
+        <text class="energy-label">最新恢复评分</text>
+        <text class="energy-value">{{latestRecovery}}</text>
+      </view>
+      <view class="energy-item energy-target">
+        <text class="energy-label">本周打卡</text>
+        <text class="energy-value">{{records.length}}<text class="unit">次</text></text>
+      </view>
+    </view>
+    <view class="alert" wx:if="{{adjustment.needsAdjustment}}">{{adjustment.message}}</view>
+  </view>
+
+  <view class="card fitness-trend">
+    <view class="card-head">
+      <view>
+        <text class="card-title">训练负荷与恢复趋势</text>
+        <text class="card-caption">运动消耗、训练负荷和恢复评分按日汇总</text>
+      </view>
+    </view>
+    <view class="chart-box" wx:if="{{hasSummary && chartsVisible}}" hidden="{{planDialog || recordDialog || suggestionDialog}}">
+      <ec-canvas id="summary-chart" canvas-id="summary-canvas" ec="{{ecLoad}}"></ec-canvas>
+    </view>
+    <view class="empty" wx:else>最近 7 天还没有运动打卡数据。</view>
+  </view>
+
+  <view class="card fitness-history">
+    <view class="card-head">
+      <view>
+        <text class="card-title">运动打卡记录</text>
+        <text class="card-caption">系统根据代谢当量、体重和时长自动核算消耗</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!records.length}}">最近 7 天还没有打卡记录。</view>
+    <view class="list-item" wx:for="{{records}}" wx:key="id">
+      <view class="item-row">
+        <view class="record-main">
+          <text class="item-title">{{item.exerciseName}}</text>
+          <text class="item-sub">{{item.recordDate}} · {{item.durationMinutes}} 分钟 · 强度 {{item.intensityLabel}}</text>
+          <text class="item-sub">自觉强度 {{item.rpe}} 级 · 酸痛 {{item.muscleSoreness}} 级 · 睡眠 {{item.sleepHours}} 小时</text>
+        </view>
+        <text class="item-number">{{item.caloriesText}}<text class="unit">千卡</text></text>
+      </view>
+      <view class="tag-row" wx:if="{{item.emotionTags.length}}">
+        <text class="tag {{tag === '状态良好' ? 'tag-success' : 'tag-warn'}}" wx:for="{{item.emotionTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+      </view>
+      <text class="item-note" wx:if="{{item.remark}}">备注：{{item.remark}}</text>
+      <view class="btn-row record-actions">
+        <button class="btn btn-mini btn-ghost" data-row="{{item}}" bindtap="openEditRecord">编辑</button>
+        <button class="btn btn-mini btn-ghost danger" data-row="{{item}}" bindtap="removeRecord">删除</button>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="mask" wx:if="{{planDialog}}" bindtap="closePlanDialog"></view>
+<view class="mask" wx:if="{{recordDialog}}" bindtap="closeRecordDialog"></view>
+<view class="mask" wx:if="{{suggestionDialog}}" bindtap="closePlanSuggestion"></view>
+
+<view class="sheet fitness-sheet suggestion-sheet" wx:if="{{suggestionDialog}}">
+  <text class="sheet-title">每周运动方案</text>
+  <text class="form-hint">{{planSuggestion.strategy}}</text>
+  <view class="suggestion-summary">
+    <view><text class="suggestion-number">{{planSuggestion.trainingDays}}</text><text class="suggestion-label">训练日</text></view>
+    <view><text class="suggestion-number">{{planSuggestion.recoveryDays}}</text><text class="suggestion-label">恢复日</text></view>
+    <view><text class="suggestion-number">{{planSuggestion.fitnessGoal}}</text><text class="suggestion-label">当前目标</text></view>
+  </view>
+  <view class="list-item" wx:for="{{planSuggestion.items}}" wx:key="exerciseId">
+    <view class="item-row">
+      <view class="record-main">
+        <text class="item-title">{{item.dayOfWeek}} · {{item.exerciseName}}</text>
+        <text class="item-sub">{{item.type}} · {{item.durationMinutes}} 分钟 · 强度 {{item.intensityLevel}} 级</text>
+        <text class="item-note">{{item.reason}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="alert alert-info" wx:for="{{planSuggestion.safetyNotes}}" wx:key="*this">{{item}}</view>
+  <view class="sheet-actions">
+    <button class="btn" bindtap="closePlanSuggestion">取消</button>
+    <button class="btn btn-primary" loading="{{savingPlan}}" disabled="{{savingPlan}}" bindtap="applyPlanSuggestion">应用并保存</button>
+  </view>
+</view>
+
+<view class="sheet fitness-sheet" wx:if="{{planDialog}}">
+  <text class="sheet-title">{{planIndex === null ? '添加计划项' : '编辑计划项'}}</text>
+  <view class="field-block">
+    <text class="field-label">运动项目</text>
+    <picker mode="selector" range="{{exerciseNames}}" value="{{planExerciseIndex}}" bindchange="onPlanExerciseChange">
+      <view class="field-value">{{exerciseNames[planExerciseIndex] || '请选择运动项目'}} ›</view>
+    </picker>
+  </view>
+  <view class="field-block">
+    <text class="field-label">星期</text>
+    <picker mode="selector" range="{{weekdays}}" value="{{planDayIndex}}" bindchange="onPlanDayChange">
+      <view class="field-value">{{planForm.dayOfWeek}} ›</view>
+    </picker>
+  </view>
+  <view class="field-block">
+    <text class="field-label">计划时长（分钟）</text>
+    <input class="field-input" type="number" value="{{planForm.durationMinutes}}" data-key="durationMinutes" bindinput="onPlanInput" placeholder="请输入计划时长" />
+  </view>
+  <view class="field-block">
+    <text class="field-label">运动强度</text>
+    <view class="chip-row">
+      <view wx:for="{{levelOptions}}" wx:key="*this" class="chip {{planForm.intensityLevel === item ? 'chip-active' : ''}}" data-value="{{item}}" hover-class="chip-pressed" bindtap="pickPlanIntensity">{{intensityTexts[index]}}</view>
+    </view>
+  </view>
+  <view class="sheet-actions">
+    <button class="btn" bindtap="closePlanDialog">取消</button>
+    <button class="btn btn-dark" bindtap="applyPlanItem">确认</button>
+  </view>
+</view>
+
+<view class="sheet fitness-sheet" wx:if="{{recordDialog}}">
+  <text class="sheet-title">{{recordId ? '编辑运动打卡' : '运动打卡'}}</text>
+  <text class="form-hint">补充训练强度、酸痛和睡眠信息，帮助评估恢复状态。</text>
+  <text class="form-section-title">训练内容</text>
+  <view class="field-block" wx:if="{{!recordId}}">
+    <text class="field-label">运动项目</text>
+    <picker mode="selector" range="{{exerciseNames}}" value="{{recordExerciseIndex}}" bindchange="onRecordExerciseChange">
+      <view class="field-value">{{exerciseNames[recordExerciseIndex] || '请选择运动项目'}} ›</view>
+    </picker>
+  </view>
+  <view class="field-block" wx:else>
+    <text class="field-label">运动项目</text>
+    <text class="field-value readonly">{{editingExerciseName}}</text>
+  </view>
+  <view class="field-block">
+    <text class="field-label">时长（分钟）</text>
+    <input class="field-input" type="number" value="{{recordForm.durationMinutes}}" data-key="durationMinutes" bindinput="onRecordInput" placeholder="请输入运动时长" />
+  </view>
+  <view class="field-block">
+    <text class="field-label">运动强度</text>
+    <view class="chip-row">
+      <view wx:for="{{levelOptions}}" wx:key="*this" class="chip {{recordForm.intensityLevel === item ? 'chip-active' : ''}}" data-value="{{item}}" data-key="intensityLevel" hover-class="chip-pressed" bindtap="pickLevel">{{item}} 级</view>
+    </view>
+  </view>
+  <text class="form-section-title">恢复反馈</text>
+  <view class="field-block">
+    <text class="field-label">自觉运动强度 RPE（1-5 级）</text>
+    <view class="chip-row">
+      <view wx:for="{{levelOptions}}" wx:key="*this" class="chip {{recordForm.rpe === item ? 'chip-active' : ''}}" data-value="{{item}}" data-key="rpe" hover-class="chip-pressed" bindtap="pickLevel">{{item}} 级</view>
+    </view>
+  </view>
+  <view class="field-block">
+    <text class="field-label">肌肉酸痛（1-5 级）</text>
+    <view class="chip-row">
+      <view wx:for="{{levelOptions}}" wx:key="*this" class="chip {{recordForm.muscleSoreness === item ? 'chip-active' : ''}}" data-value="{{item}}" data-key="muscleSoreness" hover-class="chip-pressed" bindtap="pickLevel">{{item}} 级</view>
+    </view>
+  </view>
+  <view class="field-block">
+    <text class="field-label">睡眠时长（小时）</text>
+    <input class="field-input" type="digit" value="{{recordForm.sleepHours}}" data-key="sleepHours" bindinput="onRecordInput" placeholder="例如 7.5" />
+  </view>
+  <view class="field-block">
+    <text class="field-label">情绪与情境标签</text>
+    <view class="chip-row">
+      <view wx:for="{{emotionChips}}" wx:key="tag" class="chip {{item.active ? 'chip-active' : ''}}" data-tag="{{item.tag}}" hover-class="chip-pressed" bindtap="toggleEmotion">{{item.tag}}</view>
+    </view>
+    <view class="custom-tag">
+      <input class="field-input" value="{{customTag}}" bindinput="onCustomTagInput" placeholder="输入自定义标签" maxlength="20" />
+      <button class="btn btn-mini" bindtap="addCustomTag">添加</button>
+    </view>
+  </view>
+  <text class="form-section-title">补充信息</text>
+  <view class="field-block">
+    <text class="field-label">日期</text>
+    <picker mode="date" value="{{recordForm.recordDate}}" bindchange="onRecordDateChange">
+      <view class="field-value">{{recordForm.recordDate}} ›</view>
+    </picker>
+  </view>
+  <view class="field">
+    <text class="field-label">主动恢复日</text>
+    <switch checked="{{recordForm.recoveryDay}}" bindchange="onRecoveryDayChange" color="#000000" />
+  </view>
+  <view class="field-block">
+    <text class="field-label">备注（选填）</text>
+    <input class="field-input" value="{{recordForm.remark}}" data-key="remark" bindinput="onRecordInput" maxlength="255" />
+  </view>
+  <view class="sheet-actions">
+    <button class="btn" bindtap="closeRecordDialog">取消</button>
+    <button class="btn btn-dark" loading="{{saving}}" disabled="{{saving}}" bindtap="saveRecord">保存</button>
+  </view>
+</view>

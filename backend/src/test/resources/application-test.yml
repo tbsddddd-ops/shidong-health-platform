@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/biye_test?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql, classpath:db/food-dictionary-seed.sql
+
+rag:
+  llm:
+    base-url: ""
+    api-key: ""
+
+jwt:
+  secret: test-only-health-fitness-jwt-secret-2026-12-14
+
+admin:
+  initial-password: Test-Admin@123456

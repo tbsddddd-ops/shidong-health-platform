@@ -1,0 +1,104 @@
+<view class="chat-page">
+  <view class="chat-header">
+    <view class="chat-avatar">食</view>
+    <view class="chat-identity">
+      <text class="chat-name">营养顾问</text>
+      <view class="chat-status-row"><view class="status-dot"></view><text class="chat-status">根据档案与膳食知识整理建议</text></view>
+    </view>
+  </view>
+
+  <scroll-view class="chat-log" scroll-y scroll-into-view="{{scrollInto}}" scroll-with-animation>
+    <view class="intro">
+      <text class="intro-title">你好，{{nickname}}</text>
+      <text class="intro-desc">说说你的身高、体重和目标，我会结合口味与忌口安排一日餐单。</text>
+      <scroll-view class="prompt-row" scroll-x>
+        <view class="intro-item {{index < 2 ? 'intro-featured' : ''}}" wx:for="{{chatPrompts}}" wx:key="title" data-text="{{item.text}}" hover-class="surface-pressed" bindtap="usePrompt">
+          <view class="intro-icon">{{item.badge}}</view>
+          <text class="intro-text">{{item.title}}</text>
+          <text class="intro-arrow">›</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="time-divider"><text class="time-text">{{sessionTime}}</text></view>
+
+    <view class="row {{item.role}}" wx:for="{{chatMessages}}" wx:key="id" id="msg-{{item.id}}">
+      <view class="avatar" wx:if="{{item.role === 'assistant'}}">食</view>
+      <view class="bubble">
+        <image class="bubble-photo" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" />
+        <view class="bubble-text" wx:if="{{item.textBlocks.length}}">
+          <view class="bubble-block bubble-{{block.kind}} bubble-level-{{block.level}}" wx:for="{{item.textBlocks}}" wx:for-item="block" wx:key="key">
+            <text class="list-marker" wx:if="{{block.marker}}">{{block.marker}}</text>
+            <text class="bubble-code-block" wx:if="{{block.kind === 'code'}}">{{block.text}}</text>
+            <text class="block-content" wx:else>
+              <text class="bubble-run {{run.bold ? 'is-bold' : ''}} {{run.code ? 'is-code' : ''}}" wx:for="{{block.runs}}" wx:for-item="run" wx:key="key">{{run.text}}</text>
+            </text>
+          </view>
+        </view>
+        <view class="vision" wx:if="{{item.visionItems.length}}">
+          <view class="vision-head">
+            <text class="vision-title">{{item.visionMealType}}识别结果</text>
+            <text class="vision-tag" wx:if="{{item.undone}}">已撤销</text>
+          </view>
+          <view class="vision-row" wx:for="{{item.visionItems}}" wx:for-item="food" wx:key="key">
+            <text class="vision-name">{{food.foodName}}</text>
+            <text class="vision-amount">{{food.gramsText}} 克 · {{food.caloriesText}} 千卡</text>
+          </view>
+          <text class="vision-note" wx:if="{{item.visionUnmatchedText}}">未在食物库找到：{{item.visionUnmatchedText}}</text>
+          <view class="vision-actions" wx:if="{{item.recordIds.length}}">
+            <button class="btn btn-mini btn-danger" data-id="{{item.id}}" bindtap="undoVision">撤销本次记录</button>
+          </view>
+        </view>
+        <view class="vision-actions" wx:if="{{item.manual}}">
+          <button class="btn btn-mini" data-meal="{{item.visionMealType}}" bindtap="openPicker">从食物库手动挑选</button>
+        </view>
+        <view class="meal" wx:for="{{item.mealGroups}}" wx:for-item="group" wx:key="mealType">
+          <view class="meal-head">
+            <text class="meal-title">{{group.mealType}}</text>
+            <text class="meal-sum">{{group.dishes.length}} 道菜 · 合计 {{group.caloriesText}} 千卡</text>
+          </view>
+          <view class="dish" wx:for="{{group.dishes}}" wx:for-item="dish" wx:key="key">
+            <view class="dish-head">
+              <text class="dish-name">{{dish.name}}</text>
+              <text class="dish-cal">{{dish.caloriesText}} 千卡</text>
+            </view>
+            <text class="dish-meta" wx:if="{{dish.meta}}">{{dish.meta}}</text>
+            <text class="dish-meta">{{dish.macroText}}</text>
+            <view class="dish-tags">
+              <text class="tag" wx:for="{{dish.ingredients}}" wx:for-item="ingredient" wx:key="key">{{ingredient.text}}</text>
+            </view>
+            <text class="dish-reason" wx:if="{{dish.reason}}">推荐依据：{{dish.reason}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="avatar user" wx:if="{{item.role === 'user'}}">{{userInitial}}</view>
+    </view>
+
+    <view class="row assistant" wx:if="{{chatLoading}}">
+      <view class="avatar">食</view>
+      <view class="bubble"><view class="typing"><text></text><text></text><text></text></view></view>
+    </view>
+    <view id="msg-end"></view>
+  </scroll-view>
+
+  <view class="composer">
+    <scroll-view class="quick-row" scroll-x>
+      <view class="quick-chip" wx:for="{{quickActions}}" wx:key="label" data-text="{{item.text}}" hover-class="surface-pressed" bindtap="usePrompt">{{item.label}}</view>
+    </scroll-view>
+    <view class="compose">
+      <view class="round-btn" bindtap="openCamera" aria-role="button" aria-label="拍照记录食物" hover-class="surface-pressed">
+        <view class="icon-camera"></view>
+      </view>
+      <input class="compose-input" value="{{chatInput}}" bindinput="onChatInput" placeholder="说说身高、体重、口味和忌口" maxlength="500" confirm-type="send" cursor-spacing="24" adjust-position="true" bindconfirm="sendChat" />
+      <view class="round-btn round-voice {{recording ? 'round-recording' : ''}}" wx:if="{{voiceSupported && !chatInput}}" bindtouchstart="startVoice" bindtouchend="endVoice" bindtouchcancel="cancelVoice">
+        <view class="icon-mic"></view>
+      </view>
+      <button class="round-btn round-send" wx:else loading="{{chatLoading}}" disabled="{{chatLoading}}" bindtap="sendChat">
+        <view class="icon-send" wx:if="{{!chatLoading}}"></view>
+      </button>
+    </view>
+    <text class="voice-tip" wx:if="{{recording}}">正在录音，松手结束并转成文字</text>
+  </view>
+
+  <food-picker visible="{{pickerOpen}}" meal-type="{{pickerMealType}}" bind:close="closePicker" bind:saved="onPickerSaved" />
+</view>

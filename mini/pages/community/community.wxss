@@ -1,0 +1,37 @@
+.community-page { min-height: 100vh; }
+.composer-card { padding-bottom: 20rpx; }
+.community-input { width: 100%; min-height: 150rpx; padding: 20rpx; border: 1rpx solid var(--line); border-radius: 16rpx; background: var(--surface-soft); font-size: 25rpx; line-height: 1.6; box-sizing: border-box; }
+.composer-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 14rpx; }
+.composer-count { color: var(--muted); font-size: 24rpx; }
+.composer-foot .btn { margin: 0; }
+.composer-foot .btn, .post-actions .btn { font-size: 24rpx; }
+.post-card { padding: 24rpx; }
+.post-head { display: flex; align-items: center; }
+.post-avatar { display: flex; align-items: center; justify-content: center; flex: none; width: 62rpx; height: 62rpx; border-radius: 18rpx; color: #fff; background: linear-gradient(155deg, #3296ff, #007aff 72%); font-size: 25rpx; font-weight: 650; }
+.post-avatar.small { width: 48rpx; height: 48rpx; border-radius: 14rpx; font-size: 24rpx; }
+.post-user { flex: 1; min-width: 0; margin: 0 14rpx; }
+.post-name { display: block; color: var(--ink); font-size: 25rpx; font-weight: 650; }
+.post-time { display: block; margin-top: 3rpx; color: var(--muted); font-size: 24rpx; }
+.post-content { display: block; margin: 20rpx 0; color: var(--text); font-size: 25rpx; line-height: 1.7; white-space: pre-wrap; }
+.post-card .tag, .post-card .alert { font-size: 24rpx; }
+.post-actions { display: flex; justify-content: flex-end; gap: 8rpx; padding-top: 12rpx; border-top: 1rpx solid var(--line); }
+.post-actions .btn { min-width: 120rpx; }
+.comment-preview { margin-top: 14rpx; padding: 14rpx 16rpx; border-radius: 14rpx; background: var(--surface-soft); }
+.comment-line { display: block; color: var(--text); font-size: 24rpx; line-height: 1.65; }
+.comment-line + .comment-line { margin-top: 6rpx; }
+.comment-name { color: var(--accent-strong); font-weight: 650; }
+.dialog-post { margin-bottom: 16rpx; padding: 16rpx; border-radius: 14rpx; background: var(--surface-soft); }
+.dialog-content { display: block; margin-top: 8rpx; color: var(--text); font-size: 24rpx; line-height: 1.6; }
+.comment-list { max-height: 360rpx; margin-bottom: 16rpx; }
+.comment-item { display: flex; gap: 12rpx; padding: 14rpx 0; border-top: 1rpx solid var(--line-soft); }
+.comment-item:first-child { border-top: 0; }
+.comment-copy { flex: 1; min-width: 0; }
+.comment-text { display: block; margin-top: 5rpx; color: var(--text); font-size: 24rpx; line-height: 1.6; }
+.comment-input { min-height: 110rpx; padding-top: 16rpx; text-align: left; }
+.community-error .empty { padding-bottom: 18rpx; }
+.community-error .btn { margin: 0 auto; }
+
+/* C · 专业运动实验室 */
+.composer-card { border-color: #26343A; background: #11191D; }
+.post-avatar, .post-avatar.small { color: #0B1012; background: #C7F464; box-shadow: 0 0 18rpx rgba(199,244,100,.16); }
+.comment-preview, .dialog-post { border: 1rpx solid #26343A; background: #182328; }

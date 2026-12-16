@@ -1,0 +1,190 @@
+<view class="page-body">
+  <view class="page-head">
+    <text class="page-title">饮食</text>
+    <text class="page-desc">清楚记录每一餐，慢慢靠近每日营养目标。</text>
+  </view>
+
+  <view class="card diet-hero">
+    <view class="card-head">
+      <view>
+        <text class="kicker">每日摄入</text>
+        <text class="card-title">营养概览</text>
+        <text class="card-caption">{{report.target.carbAdjustment || '按《中国居民膳食指南（2022）》核算每日目标'}}</text>
+      </view>
+      <text class="tag {{report.trainingDay ? 'tag-success' : ''}}">{{report.trainingDay ? '训练日' : '休息日'}}</text>
+    </view>
+
+    <view class="field">
+      <text class="field-label">查看日期</text>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="field-value">{{date}} ›</view>
+      </picker>
+    </view>
+
+    <view class="energy">
+      <view class="energy-item energy-primary">
+        <text class="energy-label">已摄入</text>
+        <text class="energy-value">{{totalCaloriesText}}<text class="unit">千卡</text></text>
+      </view>
+      <view class="energy-item energy-target">
+        <text class="energy-label">今日目标</text>
+        <text class="energy-value target">{{targetCaloriesText}}<text class="unit">千卡</text></text>
+      </view>
+    </view>
+
+    <view class="macro" wx:for="{{macroRows}}" wx:key="key">
+      <view class="macro-head">
+        <text class="macro-label">{{item.label}}</text>
+        <text class="macro-text">{{item.text}}</text>
+      </view>
+      <view class="progress">
+        <view class="progress-bar {{item.warn ? 'warn' : ''}}" style="width:{{item.percent}}%"></view>
+      </view>
+    </view>
+
+    <view class="btn-row diet-primary-actions">
+      <button class="btn btn-dark" hover-class="btn-pressed" bindtap="openAdd">录入饮食</button>
+      <button class="btn" hover-class="btn-pressed" bindtap="openTemplate">套餐模板</button>
+    </view>
+  </view>
+
+  <view class="loading-mask" wx:if="{{loading}}">正在加载当日营养报告…</view>
+
+  <view class="card" wx:if="{{report.advice.length}}">
+    <view class="card-head">
+      <view>
+        <text class="card-title">饮食优化建议</text>
+        <text class="card-caption">对标膳食指南给出的可执行调整</text>
+      </view>
+    </view>
+    <view class="advice" wx:for="{{report.advice}}" wx:key="*this">
+      <text class="advice-index">{{index + 1}}</text>
+      <text class="advice-text">{{item}}</text>
+    </view>
+    <view class="alert alert-info" wx:if="{{report.trainingDay}}">已完成健身打卡：训练后 30-60 分钟补充适量碳水与优质蛋白质，当日碳水目标已上调 10%。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <view>
+        <text class="card-title">今日记录</text>
+        <text class="card-caption">{{records.length}} 条 · 按餐次整理，营养值自动核算</text>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!records.length}}">当天还没有记录，点击“录入饮食”开始。</view>
+    <view class="meal-group" wx:for="{{mealGroups}}" wx:key="mealType">
+      <view class="meal-group-head"><text class="meal-group-title">{{item.mealType}}</text><text class="meal-group-count">{{item.records.length}} 项</text></view>
+      <view class="list-item meal-record" wx:for="{{item.records}}" wx:for-item="record" wx:key="id">
+        <view class="item-row">
+          <view class="record-main">
+            <text class="item-title">{{record.foodName}}</text>
+            <text class="item-sub">{{record.quantityText}} 克/毫升</text>
+            <text class="item-sub" wx:if="{{record.remark}}">备注：{{record.remark}}</text>
+          </view>
+          <text class="item-number">{{record.caloriesText}}<text class="unit">千卡</text></text>
+        </view>
+        <text class="item-sub">蛋白质 {{record.proteinText}} 克 · 脂肪 {{record.fatText}} 克 · 碳水 {{record.carbsText}} 克</text>
+        <view class="btn-row record-actions">
+          <button class="btn btn-mini btn-ghost" data-row="{{record}}" bindtap="openEdit">编辑</button>
+          <button class="btn btn-mini btn-ghost" data-row="{{record}}" bindtap="openClone">克隆</button>
+          <button class="btn btn-mini btn-ghost danger" data-row="{{record}}" bindtap="removeRecord">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="mask" wx:if="{{recordDialog || templateDialog || cloneDialog}}" bindtap="closeDialog"></view>
+
+<view class="sheet" wx:if="{{recordDialog}}">
+  <text class="sheet-title">{{editingId ? '编辑饮食记录' : '录入饮食记录'}}</text>
+
+  <block wx:if="{{!editingId}}">
+    <view class="field-block">
+      <text class="field-label">搜索食物</text>
+      <input class="field-input" value="{{foodKeyword}}" bindinput="onSearchInput" placeholder="输入关键词，如米饭、鸡蛋" />
+    </view>
+    <view class="selected" wx:if="{{selectedFood}}">
+      <text class="tag tag-success">{{selectedFood.name}} · {{selectedFood.calories}} 千卡/{{selectedFood.unit}}</text>
+    </view>
+    <scroll-view class="food-list" scroll-y>
+      <view class="loading-mask" wx:if="{{foodSearching}}">正在搜索…</view>
+      <view class="empty" wx:elif="{{!foods.length}}">没有匹配的食物，换个关键词试试。</view>
+      <view wx:for="{{foods}}" wx:key="id" class="food-row {{selectedFood.id === item.id ? 'food-active' : ''}}" data-food="{{item}}" bindtap="pickFood">
+        <text class="item-title">{{item.name}}</text>
+        <text class="item-sub">{{item.category}} · {{item.calories}} 千卡/{{item.unit}}</text>
+      </view>
+    </scroll-view>
+  </block>
+  <view class="field-block" wx:else>
+    <text class="field-label">食物</text>
+    <text class="field-value readonly">{{editingName}}</text>
+  </view>
+
+  <view class="field-block">
+    <text class="field-label">食用量（克 / 毫升）</text>
+    <input class="field-input" type="digit" value="{{recordForm.quantity}}" data-key="quantity" bindinput="onRecordInput" placeholder="请输入食用量" />
+  </view>
+  <view class="field-block">
+    <text class="field-label">餐次</text>
+    <view class="chip-row">
+      <view wx:for="{{meals}}" wx:key="*this" class="chip {{recordForm.mealType === item ? 'chip-active' : ''}}" data-meal="{{item}}" hover-class="chip-pressed" bindtap="pickMeal">{{item}}</view>
+    </view>
+  </view>
+  <view class="field-block">
+    <text class="field-label">日期</text>
+    <picker mode="date" value="{{recordForm.recordDate}}" bindchange="onRecordDateChange">
+      <view class="field-value">{{recordForm.recordDate}} ›</view>
+    </picker>
+  </view>
+  <view class="field-block">
+    <text class="field-label">备注（选填）</text>
+    <input class="field-input" value="{{recordForm.remark}}" data-key="remark" bindinput="onRecordInput" placeholder="例如烹饪方式或餐后感受" maxlength="255" />
+  </view>
+  <view class="sheet-actions">
+    <button class="btn" bindtap="closeDialog">取消</button>
+    <button class="btn btn-dark" loading="{{saving}}" disabled="{{saving}}" bindtap="saveRecord">保存</button>
+  </view>
+</view>
+
+<view class="sheet" wx:if="{{templateDialog}}">
+  <text class="sheet-title">套餐模板一键录入</text>
+  <text class="item-sub">选择预设套餐后，系统会自动拆解其中食物与营养数据。</text>
+  <view class="field-block">
+    <text class="field-label">套餐</text>
+    <picker mode="selector" range="{{templateNames}}" value="{{templateIndex}}" bindchange="onTemplateChange">
+      <view class="field-value">{{templateNames[templateIndex] || '请选择套餐'}} ›</view>
+    </picker>
+  </view>
+  <view class="field-block">
+    <text class="field-label">作为餐次</text>
+    <view class="chip-row">
+      <view wx:for="{{meals}}" wx:key="*this" class="chip {{templateMealType === item ? 'chip-active' : ''}}" data-meal="{{item}}" hover-class="chip-pressed" bindtap="onTemplateMealChange">{{item}}</view>
+    </view>
+  </view>
+  <view class="field-block">
+    <text class="field-label">日期</text>
+    <picker mode="date" value="{{templateDate}}" bindchange="onTemplateDateChange">
+      <view class="field-value">{{templateDate}} ›</view>
+    </picker>
+  </view>
+  <view class="sheet-actions">
+    <button class="btn" bindtap="closeDialog">取消</button>
+    <button class="btn btn-dark" loading="{{saving}}" disabled="{{saving}}" bindtap="applyTemplate">一键录入</button>
+  </view>
+</view>
+
+<view class="sheet" wx:if="{{cloneDialog}}">
+  <text class="sheet-title">克隆饮食记录</text>
+  <text class="item-sub">将“{{cloneSource.foodName}}”以相同用量和餐次复制到目标日期。</text>
+  <view class="field-block">
+    <text class="field-label">目标日期</text>
+    <picker mode="date" value="{{cloneDate}}" bindchange="onCloneDateChange">
+      <view class="field-value">{{cloneDate}} ›</view>
+    </picker>
+  </view>
+  <view class="sheet-actions">
+    <button class="btn" bindtap="closeDialog">取消</button>
+    <button class="btn btn-dark" loading="{{saving}}" disabled="{{saving}}" bindtap="confirmClone">确认克隆</button>
+  </view>
+</view>

@@ -1,0 +1,96 @@
+server:
+  # 绑定所有网卡，手机在同一局域网内可用本机 IP 直接打开；可用 SERVER_ADDRESS 覆盖。
+  address: ${SERVER_ADDRESS:0.0.0.0}
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: health-fitness-platform
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:biye}?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&useSSL=${DB_USE_SSL:false}&allowPublicKeyRetrieval=${DB_ALLOW_PUBLIC_KEY_RETRIEVAL:true}&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql, classpath:db/food-dictionary-seed.sql
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: true
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:465}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.ssl.enable: ${MAIL_SSL_ENABLED:true}
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+
+mail:
+  from: ${MAIL_FROM:}
+
+wechat:
+  mini:
+    app-id: ${WECHAT_MINI_APP_ID:}
+    app-secret: ${WECHAT_MINI_APP_SECRET:}
+    jscode2session-url: ${WECHAT_JSCODE2SESSION_URL:https://api.weixin.qq.com/sns/jscode2session}
+    timeout-ms: ${WECHAT_API_TIMEOUT_MS:5000}
+
+community:
+  enabled: ${COMMUNITY_ENABLED:true}
+  security-required: ${COMMUNITY_SECURITY_REQUIRED:false}
+
+ai:
+  quota:
+    daily-requests: ${AI_DAILY_REQUESTS:10}
+    monthly-cost-limit-yuan: ${AI_MONTHLY_COST_LIMIT_YUAN:100}
+    alert-percent: ${AI_ALERT_PERCENT:80}
+    input-cost-per-million: ${AI_INPUT_COST_PER_MILLION:2}
+    output-cost-per-million: ${AI_OUTPUT_COST_PER_MILLION:8}
+    reservation-yuan: ${AI_RESERVATION_YUAN:0.05}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+jwt:
+  secret: ${JWT_SECRET}
+  expire-hours: ${JWT_EXPIRE_HOURS:24}
+
+admin:
+  # 仅首次建库且管理员不存在时使用；已有管理员时可为空。
+  initial-password: ${ADMIN_INITIAL_PASSWORD:}
+
+rag:
+  llm:
+    # 生成层：可选配置。留空则规则引擎与本模块的本地模板照常工作，不发起外部调用。
+    base-url: "${LLM_BASE_URL:}"
+    api-key: "${LLM_API_KEY:}"
+    model: "${LLM_MODEL:}"
+    timeout-ms: ${LLM_TIMEOUT_MS:8000}
+    # 视觉识别层：仅拍照识图使用。留空时回落到 model；base-url 与 api-key 未配置时识图返回不可用，小程序端降级为手动挑选。
+    vision-model: "${LLM_VISION_MODEL:}"
+    vision-timeout-ms: ${LLM_VISION_TIMEOUT_MS:30000}
+
+logging:
+  level:
+    com.gzgs.health: info
+

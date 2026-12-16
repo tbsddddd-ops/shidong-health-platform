@@ -1,0 +1,73 @@
+<view class="page-body dashboard-page">
+  <view class="page-head">
+    <text class="kicker">TOTAL · 近 {{days}} 天</text>
+    <text class="page-title">你好，{{user.nickname || user.username || '健康用户'}}</text>
+    <text class="page-desc">今天也为自己的身体做一点小小的安排。</text>
+  </view>
+
+  <view class="ai-hero" bindtap="goRecommendation" hover-class="surface-pressed" aria-role="button" aria-label="打开食动 AI 助手">
+    <image class="ai-hero-image" src="/images/theme/ai-card.jpg" mode="aspectFill" />
+    <view class="ai-hero-shade"></view>
+    <view class="ai-hero-copy">
+      <text class="ai-hero-kicker">✦ 食动 AI 营养师</text>
+      <text class="ai-hero-title">今天想吃什么？</text>
+      <text class="ai-hero-desc">根据目标、口味和忌口，帮你安排今天这一餐。</text>
+      <text class="ai-hero-cta">开始对话 ›</text>
+    </view>
+  </view>
+
+  <view class="card today-card">
+    <view class="today-label"><text class="kicker">身体状态</text><text class="today-date">近 {{days}} 天</text></view>
+    <view class="weight-line"><text class="weight-value">{{metrics.weight}}</text><text class="weight-unit">kg</text><text class="body-fat">体脂 {{metrics.bodyFatText}}</text></view>
+    <view class="metric-grid">
+      <view class="metric-cell"><text class="metric-label">日均摄入</text><text class="metric-value">{{metrics.averageCalories}}<text class="metric-unit">千卡</text></text></view>
+      <view class="metric-cell"><text class="metric-label">运动消耗</text><text class="metric-value">{{metrics.totalBurned}}<text class="metric-unit">千卡</text></text></view>
+      <view class="metric-cell"><text class="metric-label">恢复评分</text><text class="metric-value">{{metrics.averageRecovery}}<text class="metric-unit">分</text></text></view>
+    </view>
+  </view>
+
+  <view class="shortcut-group">
+    <view class="shortcut-row" bindtap="goDiet" hover-class="surface-pressed"><view class="shortcut-icon blue">＋</view><view class="shortcut-copy"><text class="shortcut-title">记录饮食</text><text class="shortcut-sub">添加食物并查看营养摄入</text></view><text class="shortcut-arrow">›</text></view>
+    <view class="shortcut-row" bindtap="goFitness" hover-class="surface-pressed"><view class="shortcut-icon orange">↗</view><view class="shortcut-copy"><text class="shortcut-title">运动打卡</text><text class="shortcut-sub">记录训练与恢复反馈</text></view><text class="shortcut-arrow">›</text></view>
+  </view>
+
+  <view class="section-heading">
+    <view><text class="section-title">趋势与分析</text><text class="section-sub">跟踪饮食、训练和身体变化</text></view>
+    <view class="period-switch" aria-label="统计周期"><view wx:for="{{dayOptions}}" wx:key="*this" class="period-option {{days === item ? 'period-active' : ''}}" data-days="{{item}}" hover-class="chip-pressed" bindtap="switchDays">{{item}}天</view></view>
+  </view>
+
+  <view class="loading-mask" wx:if="{{loading}}">正在加载健康数据…</view>
+  <view class="alert" wx:if="{{adjustment.needsAdjustment}}">{{adjustment.message}}</view>
+
+  <view class="card chart-card">
+    <view class="card-head"><view><text class="card-title">热量摄入</text><text class="card-caption">虚线代表所选周期的日均摄入</text></view></view>
+    <view class="chart-box" wx:if="{{hasNutrition && chartsVisible}}"><ec-canvas id="calorie-chart" canvas-id="calorie-canvas" ec="{{ecCalorie}}"></ec-canvas></view>
+    <view class="empty" wx:else>还没有饮食记录，先添加一餐。</view>
+  </view>
+  <view class="card chart-card">
+    <view class="card-head"><view><text class="card-title">营养素构成</text><text class="card-caption">最近有记录日期的宏量营养素</text></view></view>
+    <view class="chart-box" wx:if="{{hasNutrition && chartsVisible}}"><ec-canvas id="macro-chart" canvas-id="macro-canvas" ec="{{ecMacro}}"></ec-canvas></view>
+    <view class="empty" wx:else>暂无营养数据。</view>
+  </view>
+  <view class="card chart-card">
+    <view class="card-head"><view><text class="card-title">训练与恢复</text><text class="card-caption">训练负荷越高，越需要留意身体恢复</text></view></view>
+    <view class="chart-box" wx:if="{{hasFitness && chartsVisible}}"><ec-canvas id="load-chart" canvas-id="load-canvas" ec="{{ecLoad}}"></ec-canvas></view>
+    <view class="empty" wx:else>暂无运动打卡记录。</view>
+  </view>
+  <view class="card chart-card">
+    <view class="card-head"><view><text class="card-title">身体数据</text><text class="card-caption">体重与体脂变化</text></view></view>
+    <view class="chart-box" wx:if="{{hasBody && chartsVisible}}"><ec-canvas id="body-chart" canvas-id="body-canvas" ec="{{ecBody}}"></ec-canvas></view>
+    <view class="empty" wx:else>填写身高体重后，这里会显示身体数据历史。</view>
+  </view>
+  <view class="card chart-card">
+    <view class="card-head"><view><text class="card-title">睡眠、营养与疲劳</text><text class="card-caption">连续记录后查看身体反馈关联</text></view></view>
+    <view class="chart-box" wx:if="{{hasRecovery && chartsVisible}}"><ec-canvas id="recovery-chart" canvas-id="recovery-canvas" ec="{{ecRecovery}}"></ec-canvas></view>
+    <view class="empty" wx:else>记录几天睡眠与训练反馈后即可生成关联分析。</view>
+    <view class="correlation" wx:if="{{hasRecovery}}"><view class="correlation-item" wx:for="{{correlations}}" wx:key="key"><text class="correlation-label">{{item.label}}</text><text class="correlation-value">{{item.value}}</text></view></view>
+  </view>
+  <view class="card plateau-card">
+    <view class="card-head"><view><text class="kicker">持续观察</text><text class="card-title">平台期检测</text></view><text class="tag {{plateau.triggered ? 'tag-warn' : 'tag-success'}}">{{plateau.triggered ? '需要关注' : '暂未触发'}}</text></view>
+    <text class="item-note">{{plateauText}}</text>
+  </view>
+  <view class="ai-fab" bindtap="goRecommendation" hover-class="surface-pressed" aria-role="button" aria-label="打开食动 AI 助手">AI</view>
+</view>

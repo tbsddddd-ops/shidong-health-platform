@@ -1,0 +1,152 @@
+<view class="page-body profile-page">
+  <view class="page-head">
+    <text class="page-title">我的</text>
+    <text class="page-desc">管理个人资料、健康目标与饮食偏好。</text>
+  </view>
+  <view class="card profile-head">
+    <view class="avatar">{{avatarText}}</view>
+    <view class="profile-summary">
+      <text class="profile-name">{{form.nickname || form.username}}</text>
+      <text class="tag {{form.role === 'ADMIN' ? 'tag-warn' : 'tag-success'}}">{{form.role === 'ADMIN' ? '管理员' : '普通用户'}}</text>
+      <view class="summary-metrics">
+        <view class="summary-metric">
+          <text class="summary-label">当前体重</text>
+          <text class="summary-value">{{summary.weightText}}<text class="summary-unit">千克</text></text>
+        </view>
+        <view class="summary-metric">
+          <text class="summary-label">体脂率</text>
+          <text class="summary-value">{{summary.bodyFatText}}</text>
+        </view>
+        <view class="summary-metric summary-goal">
+          <text class="summary-label">当前目标</text>
+          <text class="summary-value">{{form.fitnessGoal}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading-mask" wx:if="{{loading}}">正在加载健康档案…</view>
+
+  <view class="card profile-basics">
+    <view class="card-head">
+      <view>
+        <text class="card-title">基础信息</text>
+        <text class="card-caption">用于基础代谢与每日营养目标计算</text>
+      </view>
+    </view>
+    <view class="field-block profile-row">
+      <text class="field-label">昵称</text>
+      <input class="field-input" value="{{form.nickname}}" data-key="nickname" bindinput="onInput" maxlength="50" placeholder="请输入昵称" />
+    </view>
+    <view class="field-block">
+      <text class="field-label">性别</text>
+      <view class="chip-row">
+        <button wx:for="{{genders}}" wx:key="*this" class="chip profile-chip {{form.gender === item ? 'chip-active' : ''}}" data-key="gender" data-value="{{item}}" hover-class="chip-pressed" bindtap="pickOption">{{item}}</button>
+      </view>
+    </view>
+    <view class="field-block profile-row">
+      <text class="field-label">年龄</text>
+      <input class="field-input" type="number" value="{{form.age}}" data-key="age" bindinput="onInput" placeholder="请输入年龄" />
+    </view>
+    <view class="field-block profile-row">
+      <text class="field-label">身高（厘米）</text>
+      <input class="field-input" type="digit" value="{{form.height}}" data-key="height" bindinput="onInput" placeholder="例如 175" />
+    </view>
+    <view class="field-block profile-row">
+      <text class="field-label">体重（千克）</text>
+      <input class="field-input" type="digit" value="{{form.weight}}" data-key="weight" bindinput="onInput" placeholder="例如 70" />
+    </view>
+    <view class="field-block profile-row">
+      <text class="field-label">体脂率（%）· 选填</text>
+      <input class="field-input" type="digit" value="{{form.bodyFat}}" data-key="bodyFat" bindinput="onInput" placeholder="不清楚可留空，不填不影响推荐" />
+    </view>
+    <view class="field-block">
+      <text class="field-label">活动水平</text>
+      <view class="chip-row">
+        <button wx:for="{{activityLevels}}" wx:key="*this" class="chip profile-chip {{form.activityLevel === item ? 'chip-active' : ''}}" data-key="activityLevel" data-value="{{item}}" hover-class="chip-pressed" bindtap="pickOption">{{item}}</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="card profile-preferences">
+    <view class="card-head">
+      <view>
+        <text class="card-title">健康目标与饮食偏好</text>
+        <text class="card-caption">推荐引擎据此完成冷启动并执行营养规则校验</text>
+      </view>
+    </view>
+    <view class="field-block">
+      <text class="field-label">健身目标</text>
+      <view class="chip-row">
+        <button wx:for="{{fitnessGoals}}" wx:key="*this" class="chip profile-chip {{form.fitnessGoal === item ? 'chip-active' : ''}}" data-key="fitnessGoal" data-value="{{item}}" hover-class="chip-pressed" bindtap="pickOption">{{item}}</button>
+      </view>
+    </view>
+    <view class="field-block">
+      <text class="field-label">口味与菜系偏好</text>
+      <view class="chip-row">
+        <button wx:for="{{preferenceChips}}" wx:key="value" class="chip profile-chip {{item.active ? 'chip-active' : ''}}" data-value="{{item.value}}" hover-class="chip-pressed" bindtap="togglePreference">{{item.value}}</button>
+      </view>
+      <view class="custom-row">
+        <input class="field-input" value="{{customPreference}}" bindinput="onCustomPreferenceInput" placeholder="输入自定义偏好" maxlength="20" />
+        <button class="btn btn-mini" bindtap="addCustomPreference">添加</button>
+      </view>
+      <text class="selected-text" wx:if="{{selectedPreferences.length}}">已选：{{selectedPreferences}}</text>
+    </view>
+    <view class="field-block">
+      <text class="field-label">忌口与过敏原</text>
+      <view class="chip-row">
+        <button wx:for="{{allergyChips}}" wx:key="value" class="chip profile-chip {{item.active ? 'chip-active' : ''}}" data-value="{{item.value}}" hover-class="chip-pressed" bindtap="toggleAllergy">{{item.value}}</button>
+      </view>
+      <view class="custom-row">
+        <input class="field-input" value="{{customAllergy}}" bindinput="onCustomAllergyInput" placeholder="输入自定义忌口，如虾、牛奶" maxlength="20" />
+        <button class="btn btn-mini" bindtap="addCustomAllergy">添加</button>
+      </view>
+      <text class="selected-text" wx:if="{{selectedAllergies.length}}">已选：{{selectedAllergies}}</text>
+    </view>
+  </view>
+
+  <view class="card profile-history">
+    <view class="card-head">
+      <view>
+        <text class="card-title">身体数据历史</text>
+        <text class="card-caption">用于 14 天平台期检测</text>
+      </view>
+      <text class="tag">{{bodyHistory.length}} 条</text>
+    </view>
+    <view class="empty" wx:if="{{!bodyHistory.length}}">身体数据变更后自动生成历史记录。</view>
+    <view class="field" wx:for="{{bodyHistory}}" wx:key="key">
+      <text class="field-label">{{item.date}}</text>
+      <text class="field-value">{{item.weightText}} 千克 · {{item.bodyFatText}}</text>
+    </view>
+  </view>
+
+  <view class="card account-card">
+    <view class="card-head">
+      <view>
+        <text class="card-title">账号与安全</text>
+        <text class="card-caption">绑定邮箱可用于找回密码；注销会永久删除个人数据</text>
+      </view>
+    </view>
+    <view class="field"><text class="field-label">绑定邮箱</text><text class="field-value {{email ? '' : 'readonly'}}">{{email || '未绑定'}}</text></view>
+    <view class="field"><text class="field-label">微信身份</text><text class="field-value {{wechatBound ? '' : 'readonly'}}">{{wechatBound ? '已绑定' : '未绑定'}}</text></view>
+    <view class="btn-row account-actions">
+      <button class="btn btn-mini" bindtap="openEmailDialog">{{email ? '更换邮箱' : '绑定邮箱'}}</button>
+      <button class="btn btn-mini" loading="{{emailSending}}" disabled="{{emailSending || wechatBound}}" bindtap="bindWechat">{{wechatBound ? '已绑定微信' : '绑定微信'}}</button>
+      <button class="btn btn-mini danger" bindtap="deleteAccount">注销账号</button>
+    </view>
+  </view>
+
+  <view class="actions profile-actions">
+    <button class="btn btn-primary btn-block" loading="{{saving}}" disabled="{{saving}}" bindtap="save">保存健康档案</button>
+    <button class="btn btn-block logout" bindtap="logout">退出登录</button>
+  </view>
+</view>
+
+<view class="mask" wx:if="{{emailDialog}}" bindtap="closeEmailDialog"></view>
+<view class="sheet" wx:if="{{emailDialog}}">
+  <text class="sheet-title">绑定邮箱</text>
+  <text class="form-hint">验证码 10 分钟内有效，仅用于账号安全与找回密码。</text>
+  <view class="field-block"><text class="field-label">邮箱</text><input class="field-input" value="{{emailInput}}" bindinput="onEmailInput" placeholder="name@example.com" maxlength="120" /></view>
+  <view class="field-block"><text class="field-label">验证码</text><view class="email-code-row"><input class="field-input" value="{{emailCode}}" bindinput="onEmailCodeInput" placeholder="6 位验证码" maxlength="6" /><button class="btn" loading="{{emailSending}}" disabled="{{emailSending}}" bindtap="sendEmailCode">获取验证码</button></view></view>
+  <view class="sheet-actions"><button class="btn" bindtap="closeEmailDialog">取消</button><button class="btn btn-primary" loading="{{emailSending}}" disabled="{{emailSending}}" bindtap="bindEmail">确认绑定</button></view>
+</view>

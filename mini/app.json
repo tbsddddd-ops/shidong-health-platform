@@ -1,0 +1,61 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/dashboard/dashboard",
+    "pages/diet/diet",
+    "pages/fitness/fitness",
+    "pages/recommendation/recommendation",
+    "pages/community/community",
+    "pages/profile/profile",
+    "pages/camera/camera"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "食动",
+    "navigationBarBackgroundColor": "#0B1012",
+    "backgroundColor": "#0B1012",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#7E8C86",
+    "selectedColor": "#C7F464",
+    "backgroundColor": "#0B1012",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/dashboard/dashboard",
+        "text": "总览",
+        "iconPath": "images/tabbar/overview.png",
+        "selectedIconPath": "images/tabbar/overview-active.png"
+      },
+      {
+        "pagePath": "pages/diet/diet",
+        "text": "饮食",
+        "iconPath": "images/tabbar/diet.png",
+        "selectedIconPath": "images/tabbar/diet-active.png"
+      },
+      {
+        "pagePath": "pages/fitness/fitness",
+        "text": "运动",
+        "iconPath": "images/tabbar/fitness.png",
+        "selectedIconPath": "images/tabbar/fitness-active.png"
+      },
+      {
+        "pagePath": "pages/community/community",
+        "text": "社区",
+        "iconPath": "images/tabbar/community.png",
+        "selectedIconPath": "images/tabbar/community-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tabbar/profile.png",
+        "selectedIconPath": "images/tabbar/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

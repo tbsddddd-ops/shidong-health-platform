@@ -1,0 +1,28 @@
+.diet-hero { padding-bottom: 24rpx; border-color: #e8f1ff; background: linear-gradient(145deg, #fff 0%, #fff 74%, #f3f8ff 100%); }
+.diet-hero .field { margin-top: 14rpx; }
+.diet-primary-actions { margin-top: 22rpx; }
+.diet-primary-actions .btn:first-child { flex: 1.2; }
+.advice { display: flex; align-items: flex-start; gap: 12rpx; padding: 14rpx 0; border-top: 1rpx solid var(--line); color: var(--text); font-size: 24rpx; line-height: 1.55; }
+.advice-index { display: flex; align-items: center; justify-content: center; flex: none; width: 36rpx; height: 36rpx; border-radius: 50%; color: var(--accent); background: var(--accent-tint); font-size: 20rpx; font-weight: 650; }
+.advice-text { flex: 1; }
+.meal-group { margin: 0 0 18rpx; padding: 0 20rpx; border: 1rpx solid var(--line); border-radius: 16rpx; background: var(--surface-soft); }
+.meal-group:last-child { margin-bottom: 0; }
+.meal-group-head { display: flex; justify-content: space-between; align-items: center; min-height: 74rpx; padding: 12rpx 0 8rpx; }
+.meal-group-title { color: var(--ink); font-size: 25rpx; font-weight: 650; }
+.meal-group-count { color: var(--muted); font-size: 21rpx; }
+.meal-group .list-item { padding: 18rpx 0; border-top-color: var(--line); }
+.meal-record .record-actions { margin-top: 8rpx; }
+.meal-record .record-actions .btn { min-width: 76rpx; }
+.food-list { height: 300rpx; margin-top: 12rpx; border: 1rpx solid #e2e2e8; border-radius: 14rpx; background: #f8f8fa; box-shadow: var(--shadow-inset); }
+.food-row { display: flex; flex-direction: column; justify-content: center; min-height: 88rpx; padding: 12rpx 18rpx; border-bottom: 1rpx solid var(--line); }
+.food-active { background: var(--accent-tint); }
+.selected { margin-top: 12rpx; }
+.sheet .field-block { margin-top: 20rpx; }
+.sheet .chip-row { margin-top: 10rpx; }
+.sheet .item-sub { margin-bottom: 8rpx; }
+
+/* C · 专业运动实验室 */
+.diet-hero { border-color: #26343A; background: linear-gradient(145deg, #11191D 0%, #11191D 72%, #182328 100%); }
+.advice-index { color: #C7F464; background: #18281F; }
+.food-list { border-color: #26343A; background: #11191D; }
+.food-active { background: #18281F; }

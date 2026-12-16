@@ -1,0 +1,36 @@
+.fitness-page { display: flex; flex-direction: column; }
+.fitness-page > .loading-mask { order: 0; }
+.fitness-page > .page-head { order: 1; }
+.fitness-weekly { order: 2; border-color: #e8f1ff; background: linear-gradient(145deg, #fff 0%, #fff 78%, #f3f8ff 100%); }
+.fitness-primary { order: 3; width: 100%; margin: -4rpx 0 22rpx; }
+.fitness-suggestion { order: 4; border-color: #dcecff; background: linear-gradient(145deg, #fff 0%, #fff 76%, #f3f8ff 100%); }
+.fitness-plan { order: 5; }
+.fitness-trend { order: 6; }
+.fitness-history { order: 7; }
+.fitness-primary .btn { width: 100%; min-height: 92rpx; letter-spacing: .2rpx; }
+.fitness-hint { display: block; margin-top: 9rpx; color: var(--muted); font-size: 21rpx; text-align: center; }
+.fitness-weekly .energy { margin-top: 2rpx; }
+.fitness-weekly .energy-item { min-height: 132rpx; display: flex; flex-direction: column; justify-content: center; }
+.fitness-weekly .energy-value { font-size: 40rpx; }
+.plan-actions { margin-top: 20rpx; }
+.plan-actions .btn:first-child { color: var(--text); background: var(--surface-soft); }
+.fitness-trend .chart-box { height: 360rpx; }
+.fitness-history .list-item { padding: 22rpx 0; }
+.fitness-history .item-row { align-items: flex-start; }
+.fitness-history .record-actions { margin-top: 14rpx; }
+.fitness-sheet { padding-bottom: calc(26rpx + env(safe-area-inset-bottom)); }
+.fitness-sheet .field-block { margin-top: 20rpx; }
+.fitness-sheet .chip-row { margin-top: 10rpx; }
+.fitness-sheet .custom-tag { display: flex; gap: 12rpx; margin-top: 12rpx; }
+.fitness-sheet .custom-tag .field-input { flex: 1; }
+.fitness-sheet .custom-tag .btn { flex: none; }
+.suggestion-sheet { max-height: 90vh; }
+.suggestion-summary { display: flex; gap: 12rpx; margin: 18rpx 0 8rpx; }
+.suggestion-summary > view { flex: 1; padding: 16rpx; border-radius: 14rpx; background: var(--surface-soft); text-align: center; }
+.suggestion-number { display: block; color: var(--ink); font-size: 30rpx; font-weight: 700; }
+.suggestion-label { display: block; margin-top: 4rpx; color: var(--muted); font-size: 24rpx; }
+
+/* C · 专业运动实验室 */
+.fitness-weekly { border-color: #26343A; background: linear-gradient(145deg, #11191D 0%, #11191D 76%, #182328 100%); }
+.fitness-suggestion { border-color: #26343A; background: linear-gradient(145deg, #11191D 0%, #11191D 76%, #182328 100%); }
+.plan-actions .btn:first-child { color: var(--text); background: var(--surface-soft); }

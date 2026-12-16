@@ -1,0 +1,35 @@
+<view class="page-body community-page">
+  <view class="page-head">
+    <text class="page-title">食动社区</text>
+    <text class="page-desc">分享今天的小进步；动态通过审核后公开展示。</text>
+  </view>
+
+  <view class="card composer-card">
+    <textarea class="community-input" value="{{content}}" maxlength="1000" auto-height bindinput="onContentInput" placeholder="记录今天的训练、饮食或恢复感受…" />
+    <view class="composer-foot"><text class="composer-count">{{content.length}} / 1000</text><button class="btn btn-primary btn-mini" loading="{{saving}}" disabled="{{saving}}" bindtap="publish">发布动态</button></view>
+  </view>
+
+  <view class="loading-mask" wx:if="{{loading}}">正在加载社区动态…</view>
+  <view class="card community-error" wx:if="{{loadError}}"><view class="empty">社区动态加载失败</view><button class="btn btn-primary btn-mini" bindtap="load">重新加载</button></view>
+  <view class="card" wx:if="{{!loading && !loadError && !posts.length}}"><view class="empty">还没有公开动态，发布第一条吧。</view></view>
+
+  <view class="post-card card" wx:for="{{posts}}" wx:key="id">
+    <view class="post-head"><view class="post-avatar">{{item.avatarText}}</view><view class="post-user"><text class="post-name">{{item.nickname}}</text><text class="post-time">{{item.createdAtText}}</text></view><text class="tag {{item.statusClass}}">{{item.statusText}}</text></view>
+    <text class="post-content">{{item.content}}</text>
+    <view class="alert alert-info" wx:if="{{item.status === 'REJECTED' && item.auditRemark}}">审核备注：{{item.auditRemark}}</view>
+    <view class="post-actions"><button class="btn btn-mini btn-ghost" disabled="{{item.status !== 'APPROVED'}}" data-post="{{item}}" bindtap="openComments">评论 {{item.comments.length}}</button><button class="btn btn-mini btn-ghost" wx:if="{{item.status === 'APPROVED' && !item.canDelete}}" data-post="{{item}}" bindtap="reportPost">举报</button><button class="btn btn-mini btn-ghost danger" wx:if="{{item.canDelete}}" data-post="{{item}}" bindtap="removePost">删除</button></view>
+    <view class="comment-preview" wx:if="{{item.comments.length}}"><text class="comment-line" wx:for="{{item.comments}}" wx:for-item="comment" wx:key="id"><text class="comment-name">{{comment.nickname}}：</text>{{comment.content}}</text></view>
+  </view>
+</view>
+
+<view class="mask" wx:if="{{commentDialog}}" bindtap="closeComments"></view>
+<view class="sheet comment-sheet" wx:if="{{commentDialog}}">
+  <text class="sheet-title">动态评论</text>
+  <view class="dialog-post"><text class="post-name">{{selectedPost.nickname}}</text><text class="dialog-content">{{selectedPost.content}}</text></view>
+  <scroll-view class="comment-list" scroll-y>
+    <view class="comment-item" wx:for="{{selectedPost.comments}}" wx:key="id"><view class="post-avatar small">{{item.avatarText}}</view><view class="comment-copy"><text class="comment-name">{{item.nickname}}</text><text class="comment-text">{{item.content}}</text></view></view>
+    <view class="empty" wx:if="{{!selectedPost.comments.length}}">还没有评论。</view>
+  </scroll-view>
+  <view class="field-block"><text class="field-label">发表评论</text><textarea class="field-input comment-input" value="{{commentContent}}" maxlength="500" auto-height bindinput="onCommentInput" placeholder="写下你的评论" /></view>
+  <view class="sheet-actions"><button class="btn" bindtap="closeComments">取消</button><button class="btn btn-primary" loading="{{saving}}" disabled="{{saving}}" bindtap="submitComment">发送评论</button></view>
+</view>

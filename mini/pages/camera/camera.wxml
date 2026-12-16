@@ -1,0 +1,41 @@
+<view class="camera-page">
+  <camera class="camera-preview" device-position="back" flash="off" binderror="onCameraError"></camera>
+
+  <view class="camera-overlay">
+    <view class="camera-top" style="padding-top: {{statusBarHeight}}px; padding-right: {{menuRightGap}}px">
+      <view class="nav-btn" bindtap="goBack" aria-role="button" aria-label="返回" hover-class="camera-pressed">
+        <text class="nav-arrow">‹</text>
+      </view>
+      <view class="nav-btn" bindtap="toggleHelp" aria-role="button" aria-label="拍摄建议" hover-class="camera-pressed">
+        <text class="nav-help">?</text>
+      </view>
+    </view>
+
+    <view class="camera-body">
+      <text class="camera-hint">确保食物在辅助框内</text>
+      <view class="frame">
+        <view class="corner tl"></view>
+        <view class="corner tr"></view>
+        <view class="corner bl"></view>
+        <view class="corner br"></view>
+      </view>
+      <text class="camera-error" wx:if="{{cameraError}}">{{cameraError}}</text>
+    </view>
+
+    <view class="camera-bottom">
+      <view class="meal-row">
+        <view class="meal-chip {{mealType === item ? 'meal-chip-active' : ''}}" wx:for="{{meals}}" wx:key="*this" data-meal="{{item}}" hover-class="camera-pressed" bindtap="pickMeal">{{item}}</view>
+      </view>
+      <view class="shutter-row">
+        <view class="shutter" bindtap="takePhoto" aria-role="button" aria-label="拍照" hover-class="camera-pressed"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="mask" wx:if="{{helpOpen}}" bindtap="toggleHelp"></view>
+  <view class="help-card" wx:if="{{helpOpen}}">
+    <text class="help-title">拍摄建议</text>
+    <text class="help-text">{{helpText}}</text>
+  </view>
+  <view class="camera-loading" wx:if="{{processing}}">正在处理照片…</view>
+</view>

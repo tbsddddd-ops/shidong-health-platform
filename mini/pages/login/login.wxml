@@ -1,0 +1,63 @@
+<view class="login-page {{mode === 'register' ? 'login-page-register' : ''}}">
+  <view class="login-hero">
+    <image class="login-hero-image" src="/images/theme/login-hero.jpg" mode="aspectFill" />
+    <view class="login-hero-shade"></view>
+    <view class="login-hero-copy">
+      <view class="brand-mark">食</view>
+      <text class="page-title">食动</text>
+      <text class="page-desc">吃得明白，练得轻松。把饮食、训练与恢复整理成每天看得懂的健康记录。</text>
+    </view>
+  </view>
+
+  <view class="login-group">
+    <view class="mode-switch" role="tablist" wx:if="{{!forgotMode}}">
+      <view class="mode-item {{mode === 'login' ? 'mode-active' : ''}}" data-mode="login" aria-role="button" aria-label="登录" hover-class="mode-pressed" bindtap="switchMode">登录</view>
+      <view class="mode-item {{mode === 'register' ? 'mode-active' : ''}}" data-mode="register" aria-role="button" aria-label="注册" hover-class="mode-pressed" bindtap="switchMode">注册</view>
+    </view>
+
+    <block wx:if="{{!forgotMode}}">
+    <view class="login-field">
+      <text class="field-label">用户名</text>
+      <input class="field-input" value="{{form.username}}" data-key="username" bindinput="onInput" placeholder="请输入用户名" maxlength="50" confirm-type="next" cursor-spacing="24" />
+    </view>
+    <view class="login-field">
+      <text class="field-label">密码</text>
+      <input class="field-input" value="{{form.password}}" data-key="password" bindinput="onInput" password placeholder="请输入密码" maxlength="50" confirm-type="done" cursor-spacing="24" />
+    </view>
+    <view class="login-field" wx:if="{{mode === 'register'}}">
+      <text class="field-label">确认密码</text>
+      <input class="field-input" value="{{form.confirm}}" data-key="confirm" bindinput="onInput" password placeholder="请再次输入密码" maxlength="50" confirm-type="done" cursor-spacing="24" />
+    </view>
+    </block>
+    <block wx:else>
+      <view class="login-field">
+        <text class="field-label">绑定邮箱</text>
+        <input class="field-input" value="{{resetEmail}}" data-key="resetEmail" bindinput="onResetInput" placeholder="请输入账号绑定邮箱" maxlength="120" />
+      </view>
+      <view class="login-field">
+        <text class="field-label">邮箱验证码</text>
+        <view class="code-row">
+          <input class="field-input" value="{{resetCode}}" data-key="resetCode" bindinput="onResetInput" placeholder="6 位验证码" maxlength="6" />
+          <button class="btn code-button" loading="{{emailSending}}" disabled="{{emailSending}}" bindtap="sendResetCode">获取验证码</button>
+        </view>
+      </view>
+      <view class="login-field">
+        <text class="field-label">新密码</text>
+        <input class="field-input" value="{{resetPasswordValue}}" data-key="resetPasswordValue" bindinput="onResetInput" password placeholder="至少 6 个字符" maxlength="50" />
+      </view>
+    </block>
+  </view>
+
+  <button class="btn btn-primary btn-block submit" wx:if="{{!forgotMode}}" loading="{{loading}}" disabled="{{loading}}" bindtap="submit">
+    {{mode === 'login' ? '登录并进入' : '创建账号'}}
+  </button>
+  <button class="btn btn-primary btn-block submit" wx:else loading="{{loading}}" disabled="{{loading}}" bindtap="resetPassword">重置密码</button>
+  <view class="auth-links">
+    <text wx:if="{{!forgotMode && mode === 'login'}}" bindtap="openForgot">忘记密码？用绑定邮箱找回</text>
+    <text wx:if="{{forgotMode}}" bindtap="closeForgot">返回账号密码登录</text>
+  </view>
+  <button class="btn btn-block wechat-btn" wx:if="{{!forgotMode}}" loading="{{loading}}" disabled="{{loading}}" bindtap="wechatLogin">微信一键登录</button>
+  <text class="login-network" wx:if="{{isLocalPreview}}">开发预览：手机需与后端电脑连接同一 Wi-Fi；正式发布后此提示会自动隐藏。</text>
+  <text class="login-hint">注册后可在「我的」中设置昵称与健康档案。</text>
+  <text class="login-admin">管理员请使用 PC 端管理后台登录</text>
+</view>

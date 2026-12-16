@@ -1,0 +1,22 @@
+[Unit]
+Description=Shidong health platform API
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=shidong
+Group=shidong
+WorkingDirectory=/opt/shidong/app
+EnvironmentFile=/etc/shidong/api.env
+ExecStart=/bin/sh -c 'exec /usr/bin/java $JAVA_OPTS -jar /opt/shidong/app/health-fitness-platform-1.0.0.jar'
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/shidong/logs
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "食动 AI",
+  "usingComponents": {
+    "food-picker": "../../components/food-picker/food-picker"
+  }
+}

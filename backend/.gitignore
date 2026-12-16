@@ -1,0 +1,13 @@
+target/
+frontend/node_modules/
+frontend/dist/
+.idea/
+.vscode/
+*.iml
+*.log
+backups/
+work/credentials/
+数据库密码和用户名.txt
+.tmp-crop-img*.png
+.env
+.env.local

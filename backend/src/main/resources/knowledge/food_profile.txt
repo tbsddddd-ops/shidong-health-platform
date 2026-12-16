@@ -1,0 +1,10303 @@
+# 菜品营养知识库档案：微量营养素与过敏原（应用内构建，供 RAG 检索与规则引擎使用）
+# 由 scripts/food-dictionary/export.mjs 生成，请勿手工编辑
+# 数据来源：同 food-dictionary-seed.sql（《中国食物成分表标准版(第6版)》公开整理数据）
+# 单位：钙/铁/锌/维生素C 为 mg，维生素A 为 μgRAE，钠为 mg，均为每 100 克可食部
+# 空值表示原始成分表未收录该营养素，规则引擎按“未收录”处理，不按 0 计算
+# 字段：food 食物名；source 出处；calcium 钙；iron 铁；zinc 锌；vitaminA 维生素A；
+#       vitaminC 维生素C；sodium 钠；allergens 过敏原标签（| 分隔）
+===
+type: food-profile
+food: 鹌鹑
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 48
+iron: 2.3
+zinc: 1.19
+vitaminA: 40
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鹌鹑蛋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 47
+iron: 3.2
+zinc: 1.61
+vitaminA: 337
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 鮟鱇鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 0.9
+zinc: 0.27
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 螯虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 85
+iron: 6.4
+zinc: 1.45
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 鲅鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 35
+iron: 0.8
+zinc: 1.39
+vitaminA: 19
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲅鱼（咸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 6.2
+zinc: 2.33
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲅鱼肉
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 1.1
+zinc: 0.63
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 白姑鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 23
+iron: 0.3
+zinc: 0.84
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 白米虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 403
+iron: 2.1
+zinc: 2.03
+vitaminA: 54
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 白条鱼（裸鱼）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 58
+iron: 1.7
+zinc: 3.22
+vitaminA: 11
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 斑鳠
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 0.6
+zinc: 0.97
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 斑节对虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 59
+iron: 2
+zinc: 1.78
+vitaminA: 48
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 棒棒鱼（雅江冷水鱼）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 2.1
+zinc: 0.92
+vitaminA: 5
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲍鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 266
+iron: 22.6
+zinc: 1.75
+vitaminA: 24
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 鲍鱼（皱纹鲍）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 2.7
+zinc: 0.78
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 北极虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 1.4
+zinc: 1.28
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 北京烤鸭
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 35
+iron: 2.4
+zinc: 1.25
+vitaminA: 36
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 北京填鸭
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 15
+iron: 1.6
+zinc: 1.31
+vitaminA: 30
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鳊鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 89
+iron: 0.7
+zinc: 0.89
+vitaminA: 28
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 草鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 38
+iron: 0.8
+zinc: 0.87
+vitaminA: 11
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲳鱼（刺鲳）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 38
+iron: 0.1
+zinc: 0.23
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲳鱼（银鲳鱼）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 46
+iron: 1.1
+zinc: 0.8
+vitaminA: 24
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 蛏干
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 107
+iron: 88.8
+zinc: 13.63
+vitaminA: 20
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 蛏子
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 134
+iron: 33.6
+zinc: 2.01
+vitaminA: 59
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 蛏子（焯）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 36
+iron: 42.2
+zinc: 2.07
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 赤贝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 35
+iron: 4.8
+zinc: 11.58
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 赤眼鳟
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 59
+iron: 6.4
+zinc: 0.56
+vitaminA: 12
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 刺泡鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 124
+iron: 6
+zinc: 1.12
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 大菱鲆鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 0.1
+zinc: 0.33
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 大闸蟹（母）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 15
+iron: 3.2
+zinc: 3.43
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 带鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 28
+iron: 1.2
+zinc: 0.7
+vitaminA: 29
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 带鱼（切段）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 431
+iron: 1.1
+zinc: 2.23
+vitaminA: 19
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 堤鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 15
+iron: 2.2
+zinc: 1.2
+vitaminA: 5
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲷
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 186
+iron: 2.3
+zinc: 1.2
+vitaminA: 12
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲽
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 107
+iron: 0.4
+zinc: 0.92
+vitaminA: 117
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 丁桂鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 81
+iron: 2.8
+zinc: 1.54
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 丁香鱼（香辣味）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 542
+iron: 4.2
+zinc: 2.57
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 东方对虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 35
+iron: 1
+zinc: 1.14
+vitaminA: 52
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 对虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 62
+iron: 1.5
+zinc: 2.38
+vitaminA: 15
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 鹅
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 3.8
+zinc: 1.36
+vitaminA: 42
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鹅蛋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 34
+iron: 4.1
+zinc: 1.43
+vitaminA: 192
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 鹅蛋（煮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 41
+iron: 2.5
+zinc: 
+vitaminA: 173
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 鹅蛋黄
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 2.8
+zinc: 1.59
+vitaminA: 1977
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 鹅肝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 7.8
+zinc: 3.56
+vitaminA: 6100
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鹅血
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 37.7
+zinc: 0.47
+vitaminA: 2
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鹅肫
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 4.7
+zinc: 4.04
+vitaminA: 51
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 颚针鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 58
+iron: 1.2
+zinc: 1.73
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 方腿
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 1
+iron: 3
+zinc: 2.63
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 风干肉（藏香猪）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 207
+iron: 3
+zinc: 2.72
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 凤尾鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 665
+iron: 1.3
+zinc: 1.78
+vitaminA: 4
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鳡鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 139
+iron: 0.2
+zinc: 0.54
+vitaminA: 11
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鸽
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 30
+iron: 3.8
+zinc: 0.82
+vitaminA: 53
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 公麻鸭
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 3
+zinc: 1.9
+vitaminA: 238
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 狗母鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 95
+iron: 2.2
+zinc: 1.1
+vitaminA: 11
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 狗肉
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 52
+iron: 2.9
+zinc: 3.18
+vitaminA: 12
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鲑鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 0.3
+zinc: 1.11
+vitaminA: 45
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鳜鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 63
+iron: 1
+zinc: 1.07
+vitaminA: 12
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 蛤蜊
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 133
+iron: 10.9
+zinc: 2.38
+vitaminA: 21
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 蛤蜊（花蛤蜊）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 59
+iron: 6.1
+zinc: 1.19
+vitaminA: 23
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 蛤蜊（毛蛤蜊）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 137
+iron: 15.3
+zinc: 2.29
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 海蚌
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 63
+iron: 3
+zinc: 2.34
+vitaminA: 10
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 海蚌（漳港海蚌）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 62
+iron: 7
+zinc: 17.41
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 海参
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 285
+iron: 13.2
+zinc: 0.63
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 海参（水浸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 240
+iron: 0.6
+zinc: 0.27
+vitaminA: 11
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 海鲫鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 69
+iron: 1.9
+zinc: 0.58
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 海鲈鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 0.2
+zinc: 0.48
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 海鳗
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 28
+iron: 0.7
+zinc: 0.8
+vitaminA: 22
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 海虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 146
+iron: 3
+zinc: 1.44
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 海蟹
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 208
+iron: 1.6
+zinc: 3.32
+vitaminA: 30
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 海蟹（公）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 42
+iron: 0.6
+zinc: 3.06
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 海蟹（小）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 1.1
+zinc: 3.15
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 海鸭蛋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 118
+iron: 3.1
+zinc: 0.25
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 海蜇皮
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 150
+iron: 4.8
+zinc: 0.55
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 海蜇头
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 120
+iron: 5.1
+zinc: 0.42
+vitaminA: 14
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 河蚌
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 248
+iron: 26.6
+zinc: 6.23
+vitaminA: 243
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 河虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 325
+iron: 4
+zinc: 2.24
+vitaminA: 48
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 河蚬
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 39
+iron: 11.4
+zinc: 1.82
+vitaminA: 37
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 河蟹
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 126
+iron: 2.9
+zinc: 3.68
+vitaminA: 389
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 荷包蛋（煮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 55
+iron: 2.2
+zinc: 
+vitaminA: 158
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 红螺
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 539
+iron: 5.3
+zinc: 3.34
+vitaminA: 50
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 红娘鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 160
+iron: 1.2
+zinc: 2.99
+vitaminA: 6
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 红鳍笛鲷
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 31
+iron: 0.2
+zinc: 0.41
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 胡子鲇
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 18
+iron: 0.6
+zinc: 0.86
+vitaminA: 8
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 胡子鱼（雅江冷水鱼）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 2.1
+zinc: 1.01
+vitaminA: 2
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 花骨鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 760
+iron: 0.6
+zinc: 2.14
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 华青鸡
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 1
+iron: 1.8
+zinc: 2.46
+vitaminA: 109
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 黄鲂
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 27
+iron: 0.3
+zinc: 0.37
+vitaminA: 10
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 黄姑鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 94
+iron: 0.9
+zinc: 0.61
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 黄螺
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 55
+iron: 3.3
+zinc: 2.21
+vitaminA: 2
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 黄颡鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 59
+iron: 6.4
+zinc: 1.48
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 黄鳝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 42
+iron: 2.5
+zinc: 1.97
+vitaminA: 50
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 黄鳝丝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 57
+iron: 2.8
+zinc: 1.82
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 黄鱼（大黄花鱼）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 53
+iron: 0.7
+zinc: 0.58
+vitaminA: 10
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 黄鱼（小黄花鱼）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 191
+iron: 0.7
+zinc: 0.88
+vitaminA: 94
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 湟鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 42
+iron: 1.2
+zinc: 1.28
+vitaminA: 10
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 回头鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 47
+iron: 0.6
+zinc: 0.51
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鮰鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 32
+iron: 0.5
+zinc: 0.57
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鸡
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 1.8
+zinc: 1.46
+vitaminA: 92
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡（土鸡，家养）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 2.1
+zinc: 1.06
+vitaminA: 64
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡（乌骨鸡）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 17
+iron: 2.3
+zinc: 1.6
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡翅
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 0.9
+zinc: 0.42
+vitaminA: 28
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡蛋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 56
+iron: 1.6
+zinc: 0.89
+vitaminA: 255
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 鸡蛋（白皮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 48
+iron: 2
+zinc: 1
+vitaminA: 310
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 鸡蛋（煮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 35
+iron: 1.7
+zinc: 
+vitaminA: 146
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 鸡蛋白
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 1.6
+zinc: 0.02
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 鸡蛋白（乌骨鸡）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 0
+zinc: 0.01
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 鸡蛋黄
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 112
+iron: 6.5
+zinc: 3.79
+vitaminA: 438
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 鸡蛋黄（乌骨鸡）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 107
+iron: 0.5
+zinc: 3.1
+vitaminA: 179
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 鸡肝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 12
+zinc: 2.4
+vitaminA: 10414
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡肝（肉鸡）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 9.6
+zinc: 3.46
+vitaminA: 2867
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡块（带浆粉）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 0.5
+zinc: 0.54
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡腿
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 0
+iron: 1.8
+zinc: 1.11
+vitaminA: 22
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡心
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 54
+iron: 4.7
+zinc: 1.94
+vitaminA: 910
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡胸脯肉
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 1
+iron: 1
+zinc: 0.26
+vitaminA: 3
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡血
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 25
+zinc: 0.45
+vitaminA: 56
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡爪
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 36
+iron: 1.4
+zinc: 0.9
+vitaminA: 37
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡肫
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 4.4
+zinc: 2.76
+vitaminA: 36
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 基围虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 83
+iron: 2
+zinc: 1.18
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 棘参
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 146
+iron: 2
+zinc: 0.25
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 鲚鱼（大）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 114
+iron: 1.7
+zinc: 1.51
+vitaminA: 15
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲚鱼（小）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 78
+iron: 1.6
+zinc: 1.3
+vitaminA: 14
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲫鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 79
+iron: 1.3
+zinc: 1.94
+vitaminA: 17
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 甲鱼蛋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 103
+iron: 1.3
+zinc: 0.97
+vitaminA: 73
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 尖嘴白
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 27
+iron: 0.6
+zinc: 1.32
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 尖嘴鱼（雅江冷水鱼）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 1.9
+zinc: 0.76
+vitaminA: 4
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 箭鱼（炸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 211
+iron: 0.7
+zinc: 0.72
+vitaminA: 10
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 江虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 78
+iron: 8.8
+zinc: 2.71
+vitaminA: 102
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 鲒花
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 金鰉鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 20
+iron: 0.5
+zinc: 0.36
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 金枪鱼（盐水浸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 1
+zinc: 0.7
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 金枪鱼肉
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 3.6
+zinc: 0.7
+vitaminA: 1
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 金线鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 102
+iron: 1.4
+zinc: 0.66
+vitaminA: 20
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 九节虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 2.7
+zinc: 1.54
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 锯缘青蟹
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 228
+iron: 0.9
+zinc: 4.34
+vitaminA: 202
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 锯缘青蟹（公）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 179
+iron: 11.3
+zinc: 4.67
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 锯缘青蟹（母）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 199
+iron: 19.9
+zinc: 9.77
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 抗浪鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 564
+iron: 0.7
+zinc: 2.17
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 烤鸭
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 1.3
+zinc: 2.76
+vitaminA: 170
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 口头鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 103
+iron: 2
+zinc: 1.83
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 口虾蛄
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 2.5
+zinc: 2.4
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 蝲蛄
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 14.5
+zinc: 0.56
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 蓝鳃太阳鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 27
+iron: 0.6
+zinc: 0.61
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鳓鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 39
+iron: 1.3
+zinc: 1.12
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲤鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 50
+iron: 1
+zinc: 2.08
+vitaminA: 25
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 笠鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 21
+iron: 4.3
+zinc: 0.88
+vitaminA: 1
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲢鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 53
+iron: 1.4
+zinc: 1.17
+vitaminA: 20
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲮鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 31
+iron: 0.9
+zinc: 0.83
+vitaminA: 125
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲮鱼（豆豉）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 179
+iron: 9.2
+zinc: 2.18
+vitaminA: 6
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 六角螺
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 554
+iron: 3.5
+zinc: 1.96
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 龙虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 21
+iron: 1.3
+zinc: 2.79
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 鲈鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 138
+iron: 2
+zinc: 2.83
+vitaminA: 19
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鹿肉（养殖梅花鹿）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 2.3
+zinc: 2.23
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 绿鳍马面鲀
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 54
+iron: 0.9
+zinc: 1.44
+vitaminA: 15
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 罗非鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 0.9
+zinc: 0.87
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 罗非鱼（莫桑比克）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 24
+iron: 1.1
+zinc: 0.7
+vitaminA: 7
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 罗氏沼虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 1
+zinc: 1.09
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 螺
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 722
+iron: 7
+zinc: 4.6
+vitaminA: 26
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 螺蛳
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 156
+iron: 1.4
+zinc: 10.27
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 骆驼蹄
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 36
+iron: 4
+zinc: 4.81
+vitaminA: 9
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 骆驼掌
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 152
+iron: 0.3
+zinc: 2.81
+vitaminA: 26
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鳗鲡
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 42
+iron: 1.5
+zinc: 1.15
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 毛蛋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 204
+iron: 1.8
+zinc: 1.64
+vitaminA: 161
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 牦牛肉
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 28
+iron: 3.6
+zinc: 3.45
+vitaminA: 1
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 梅花参（泡发）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 396
+iron: 2.8
+zinc: 0.66
+vitaminA: 1
+vitaminC: 
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 梅童鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 34
+iron: 1.8
+zinc: 1.08
+vitaminA: 25
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鮸鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 21
+iron: 1.1
+zinc: 0.81
+vitaminA: 33
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 明虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 75
+iron: 0.6
+zinc: 3.59
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 墨鱼（干，曼氏无针乌贼）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 82
+iron: 23.9
+zinc: 10.02
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 墨鱼（曼氏无针乌贼）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 15
+iron: 1
+zinc: 1.34
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 墨鱼圈
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 0.6
+zinc: 2.56
+vitaminA: 8
+vitaminC: 
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 母鸡（一年内）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 1.2
+zinc: 1.46
+vitaminA: 139
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 母麻鸭
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 2.9
+zinc: 1.38
+vitaminA: 476
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牡蛎
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 131
+iron: 7.1
+zinc: 9.39
+vitaminA: 27
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 南美白对虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 0.2
+zinc: 0.64
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 泥蚶
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 59
+iron: 11.4
+zinc: 11.59
+vitaminA: 6
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 泥鳅
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 299
+iron: 2.9
+zinc: 2.76
+vitaminA: 14
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲇鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 42
+iron: 2.1
+zinc: 0.53
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 牛百叶（黑）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 40
+iron: 2.1
+zinc: 7.03
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛鞭（泡发）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 3
+zinc: 1.05
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛肚
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 40
+iron: 1.8
+zinc: 2.31
+vitaminA: 2
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛肺
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 11.7
+zinc: 2.67
+vitaminA: 12
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛肝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 6.6
+zinc: 5.01
+vitaminA: 20220
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛腱子（香叶）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 6
+zinc: 8.82
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛角江珧蛤
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 43
+iron: 3.2
+zinc: 114.11
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 牛脑
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 4.7
+zinc: 4.69
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛肉（后腱）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 4.2
+zinc: 3.93
+vitaminA: 3
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛肉（后腿）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 3.3
+zinc: 4.07
+vitaminA: 3
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛肉（肋条）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 19
+iron: 2.7
+zinc: 4.05
+vitaminA: 7
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛舌
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 3.1
+zinc: 3.39
+vitaminA: 8
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛肾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 9.4
+zinc: 2.17
+vitaminA: 88
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛蹄筋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 3.2
+zinc: 0.81
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛蹄筋（泡发）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 2.3
+zinc: 0.73
+vitaminA: 5
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛心
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 5.9
+zinc: 2.41
+vitaminA: 17
+vitaminC: 5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鲆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 55
+iron: 1
+zinc: 0.53
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 钳鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 65
+iron: 0.4
+zinc: 1.17
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 翘嘴红鲌
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 30
+iron: 0.5
+zinc: 2.73
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 青虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 28
+iron: 0.4
+zinc: 0.91
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 青衣（红色）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 16
+iron: 1.6
+zinc: 0.7
+vitaminA: 2
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 青衣（孔雀绿色）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 24
+iron: 1.7
+zinc: 0.68
+vitaminA: 2
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 青鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 31
+iron: 0.9
+zinc: 0.96
+vitaminA: 42
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲭鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 1.4
+zinc: 1
+vitaminA: 183
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲭鱼（炸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 1.7
+zinc: 1.1
+vitaminA: 103
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲭鱼（蒸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 2
+zinc: 0.9
+vitaminA: 142
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 琼海虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 0.4
+zinc: 2.22
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 肉鸡（肥）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 37
+iron: 1.7
+zinc: 1.1
+vitaminA: 226
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 肉酥
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 3.7
+zinc: 4.38
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 乳鸽
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 866
+iron: 2
+zinc: 2.4
+vitaminA: 46
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 沙丁鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 184
+iron: 1.4
+zinc: 0.16
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 沙丁鱼（茄汁）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 17
+iron: 0.6
+zinc: 0.32
+vitaminA: 104
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 沙丁鱼（盐水浸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 540
+iron: 2.3
+zinc: 2.3
+vitaminA: 6
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 沙鸡
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 0
+iron: 24.8
+zinc: 10.6
+vitaminA: 1
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 沙钻鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 120
+iron: 1.5
+zinc: 0.75
+vitaminA: 12
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲨鱼（真鲨，白斑角鲨）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 41
+iron: 0.9
+zinc: 0.73
+vitaminA: 21
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 山羊肉
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 135
+iron: 13.7
+zinc: 10.42
+vitaminA: 8
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 山羊肉（酱）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 43
+iron: 4.1
+zinc: 3.79
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 扇贝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 142
+iron: 7.2
+zinc: 11.69
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 烧鹅
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 91
+iron: 3.8
+zinc: 2
+vitaminA: 9
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 烧羊肉（五香）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 3
+zinc: 8.26
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 舌鳎
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 57
+iron: 1.5
+zinc: 0.05
+vitaminA: 6
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 蛇鲻
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 117
+iron: 0.3
+zinc: 0.58
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鲹鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 55
+iron: 1.8
+zinc: 0.85
+vitaminA: 1
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 生蚝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 35
+iron: 5
+zinc: 71.2
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 石斑鱼（黑石斑鱼）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 62
+iron: 1.7
+zinc: 0.88
+vitaminA: 3
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 石斑鱼（红石斑鱼）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 40
+iron: 1.5
+zinc: 0.77
+vitaminA: 3
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 石斑鱼（老虎斑）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 24
+iron: 21.6
+zinc: 0.78
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 石螺
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2458
+iron: 9
+zinc: 6.17
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 鲥鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 18
+iron: 14
+zinc: 0.81
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 双髻鲨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.8
+zinc: 0.6
+vitaminA: 82
+vitaminC: 1.7
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 苏眉鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 22
+iron: 1.6
+zinc: 1.03
+vitaminA: 2
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 梭子蟹
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 280
+iron: 2.5
+zinc: 5.5
+vitaminA: 121
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 梭子蟹（公，蒸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 24
+iron: 0.5
+zinc: 2.79
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 梭子蟹（母，蒸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 16
+iron: 0.6
+zinc: 2.86
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 鲐鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 50
+iron: 1.5
+zinc: 1.02
+vitaminA: 38
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 塘水虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 403
+iron: 3.4
+zinc: 2.54
+vitaminA: 44
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 田螺
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 1030
+iron: 19.7
+zinc: 2.71
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 童子鸡
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 111
+iron: 0.5
+zinc: 1.21
+vitaminA: 21
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 兔肉
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 2
+zinc: 1.3
+vitaminA: 26
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 兔肉（野）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 23
+iron: 7.4
+zinc: 7.81
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 瓦罐鸡汤（肉）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 16
+iron: 1.9
+zinc: 2.2
+vitaminA: 63
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 瓦罐鸡汤（汤）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 0.3
+zinc: 0
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 文蛤
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 30
+iron: 17.7
+zinc: 2.32
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 乌龟（龟板）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 1.4
+zinc: 0.89
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 乌龟（肉）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 1.6
+zinc: 1.94
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 乌鳢
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 152
+iron: 0.7
+zinc: 0.8
+vitaminA: 26
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 乌鳢（野生）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 20
+iron: 0.4
+zinc: 0.55
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 乌鱼蛋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 0.3
+zinc: 1.27
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 午餐肚
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 36
+iron: 4.7
+zinc: 2.36
+vitaminA: 4
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 午餐鱼（香辣味）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 725
+iron: 1.6
+zinc: 2.03
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 虾虎
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 22
+iron: 1.7
+zinc: 3.31
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 虾米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 555
+iron: 11
+zinc: 3.82
+vitaminA: 21
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 虾脑酱
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 667
+iron: 8.7
+zinc: 3.65
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 虾皮
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 991
+iron: 6.7
+zinc: 1.93
+vitaminA: 19
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 虾仁
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 81
+iron: 0.4
+zinc: 1.28
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 虾仁（红）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 23
+iron: 0.6
+zinc: 0.62
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 鲜贝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 28
+iron: 0.7
+zinc: 2.08
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 咸肉
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 2.6
+zinc: 2.04
+vitaminA: 20
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 香海螺
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 91
+iron: 3.2
+zinc: 2.89
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 蟹膏（大闸蟹，蒸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 37.3
+zinc: 2.62
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 蟹黄（大闸蟹，蒸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 26.6
+zinc: 3.79
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 蟹肉
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 231
+iron: 1.8
+zinc: 2.15
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 蟹肉（大闸蟹，公，蒸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 28
+iron: 30.2
+zinc: 5.31
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 蟹肉（大闸蟹，母，蒸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 74
+iron: 33.4
+zinc: 4.95
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 蟹足棒
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 144
+iron: 0.6
+zinc: 0.72
+vitaminA: 5
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 鳕鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 42
+iron: 0.5
+zinc: 0.86
+vitaminA: 14
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鳕鱼（烤）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 0.1
+zinc: 0.5
+vitaminA: 2
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鳕鱼（炸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 43
+iron: 0.4
+zinc: 0.4
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 血蚶
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 234
+iron: 27.3
+zinc: 1.08
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 鲟鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 31
+iron: 1.3
+zinc: 1.28
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鸭
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 2.2
+zinc: 1.33
+vitaminA: 52
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭豉片
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 0.1
+zinc: 0.38
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭翅
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 20
+iron: 2.1
+zinc: 0.74
+vitaminA: 14
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭蛋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 62
+iron: 2.9
+zinc: 1.67
+vitaminA: 261
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 鸭蛋（咸鸭蛋，煮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 52
+iron: 2.1
+zinc: 1.5
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 鸭蛋（咸鸭蛋）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 118
+iron: 3.6
+zinc: 1.74
+vitaminA: 134
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 鸭蛋黄
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 123
+iron: 4.9
+zinc: 3.09
+vitaminA: 1980
+vitaminC: 0
+sodium: 
+allergens: 蛋类
+===
+type: food-profile
+food: 鸭肝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 18
+iron: 23.1
+zinc: 3.08
+vitaminA: 1040
+vitaminC: 18
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭肝（公麻鸭）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 1
+iron: 35.1
+zinc: 3.92
+vitaminA: 2850
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭肝（母麻鸭）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 1
+iron: 50.1
+zinc: 6.91
+vitaminA: 4675
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭皮
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 3.1
+zinc: 0.64
+vitaminA: 21
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭舌
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 2.2
+zinc: 0.65
+vitaminA: 35
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭心
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 20
+iron: 5
+zinc: 1.38
+vitaminA: 24
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭胸脯肉
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 4.1
+zinc: 1.17
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭血（白鸭）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 30.5
+zinc: 0.5
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭血（公麻鸭）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 3
+iron: 31.8
+zinc: 0.9
+vitaminA: 57
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭血（母麻鸭）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 39.6
+zinc: 0.94
+vitaminA: 110
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭胰
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 20
+iron: 1.9
+zinc: 4.16
+vitaminA: 6
+vitaminC: 9
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭掌
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 24
+iron: 1.3
+zinc: 0.54
+vitaminA: 11
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭肫
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 4.3
+zinc: 2.77
+vitaminA: 6
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭肫（公麻鸭）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 3.9
+zinc: 3.73
+vitaminA: 48
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭肫（母麻鸭）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 1
+iron: 4
+zinc: 4.03
+vitaminA: 102
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 雅鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 0.8
+zinc: 1.4
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 胭脂鱼（养殖）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 139
+iron: 0.4
+zinc: 1.38
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 盐水鸭
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 0.7
+zinc: 2.04
+vitaminA: 35
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊肚
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 38
+iron: 1.4
+zinc: 2.61
+vitaminA: 23
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊肺
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 7.8
+zinc: 1.81
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊肝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 7.5
+zinc: 3.45
+vitaminA: 20972
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊脑
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 61
+iron: 
+zinc: 1.24
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊肉
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 1.9
+zinc: 2.14
+vitaminA: 18
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊肉（颈）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 2.9
+zinc: 2.58
+vitaminA: 6
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊肉（里脊）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 2.8
+zinc: 1.98
+vitaminA: 5
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊肉串
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 17
+iron: 2.5
+zinc: 2.26
+vitaminA: 146
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊肉串（烤）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 8.5
+zinc: 2.28
+vitaminA: 52
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊肉串（炸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 38
+iron: 4.2
+zinc: 3.84
+vitaminA: 40
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊肉片
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 2.3
+zinc: 2.14
+vitaminA: 16
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊舌
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊肾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 5.8
+zinc: 2.74
+vitaminA: 126
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊蹄筋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 16
+iron: 3.1
+zinc: 1.64
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊蹄筋（泡发）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 2.5
+zinc: 0.69
+vitaminA: 4
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊心
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 4
+zinc: 2.09
+vitaminA: 16
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羊血
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 22
+iron: 18.3
+zinc: 0.67
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鳐鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 22
+iron: 0.6
+zinc: 0.52
+vitaminA: 27
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 野山鸡
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 92
+iron: 0.9
+zinc: 1.19
+vitaminA: 75
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 贻贝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 63
+iron: 6.7
+zinc: 2.47
+vitaminA: 73
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 缢蛏
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 64
+iron: 21
+zinc: 0.72
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 银蚶
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 49
+iron: 7.3
+zinc: 1.64
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 银鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 46
+iron: 0.9
+zinc: 0.16
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鳙鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 82
+iron: 0.8
+zinc: 0.76
+vitaminA: 34
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 油抒
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 2.1
+zinc: 1
+vitaminA: 32
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鱿鱼（干，中国枪乌贼）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 87
+iron: 4.1
+zinc: 11.24
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 鱿鱼（水浸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 43
+iron: 0.5
+zinc: 1.36
+vitaminA: 16
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 鱿鱼（中国枪乌贼）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 44
+iron: 0.9
+zinc: 2.38
+vitaminA: 35
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 鱼排
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 1
+zinc: 0.62
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鱼片干
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 106
+iron: 4.4
+zinc: 2.94
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鱼奇油
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 24
+iron: 3
+zinc: 0.3
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 章鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 21
+iron: 0.6
+zinc: 0.68
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 章鱼（章鱼肉）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 22
+iron: 1.4
+zinc: 5.18
+vitaminA: 7
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 长毛对虾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 36
+iron: 2.9
+zinc: 1.55
+vitaminA: 45
+vitaminC: 0
+sodium: 
+allergens: 甲壳与贝类
+===
+type: food-profile
+food: 猪大排
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 0.8
+zinc: 1.72
+vitaminA: 12
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪肚
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 2.4
+zinc: 1.92
+vitaminA: 3
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪耳
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 1.3
+zinc: 0.35
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪肥肉（肥，fat89g）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 3
+iron: 1
+zinc: 0.69
+vitaminA: 29
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪肺
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 5.3
+zinc: 1.21
+vitaminA: 10
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪肝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 23.2
+zinc: 3.68
+vitaminA: 6502
+vitaminC: 20
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪脑
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 30
+iron: 1.9
+zinc: 0.99
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪皮
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 1.7
+zinc: 0.67
+vitaminA: 3
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪脾
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 1
+iron: 11.3
+zinc: 1.44
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪肉（后肘）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 1
+zinc: 1.77
+vitaminA: 8
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪肉（瘦）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 3
+zinc: 2.99
+vitaminA: 44
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪肉（腿）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 0.9
+zinc: 2.18
+vitaminA: 3
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪舌
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 0.1
+zinc: 2.89
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪肾（fat2g）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 0.1
+zinc: 3.15
+vitaminA: 39
+vitaminC: 10
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪肾（fat8g）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 4.6
+zinc: 1.98
+vitaminA: 46
+vitaminC: 7
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪蹄
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 33
+iron: 1.1
+zinc: 1.14
+vitaminA: 3
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪蹄筋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 15
+iron: 2.2
+zinc: 2.3
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪头皮
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 1.7
+zinc: 1.18
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪腿肉（藏香猪）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 15
+iron: 2
+zinc: 1.9
+vitaminA: 6
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪小排
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 1.1
+zinc: 2.42
+vitaminA: 7
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪心
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 4.3
+zinc: 1.9
+vitaminA: 13
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪血
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 8.7
+zinc: 0.28
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 猪肘棒
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 19
+iron: 1.5
+zinc: 1.54
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鲻鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 19
+iron: 0.5
+zinc: 0.82
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 紫青低纹鮨（冰鲜）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 0.8
+zinc: 7.82
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 鳟鱼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 34
+iron: 
+zinc: 4.3
+vitaminA: 206
+vitaminC: 0
+sodium: 
+allergens: 鱼类
+===
+type: food-profile
+food: 扁豆（干，白）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 68
+iron: 4
+zinc: 1.93
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 豆腐
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 78
+iron: 1.2
+zinc: 0.57
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豆腐（北豆腐）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 105
+iron: 1.5
+zinc: 0.74
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豆腐（内酯）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 17
+iron: 0.8
+zinc: 0.55
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豆腐干
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 447
+iron: 7.1
+zinc: 1.84
+vitaminA: 2
+vitaminC: 0
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豆腐干（臭干）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 720
+iron: 4.2
+zinc: 0.98
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豆腐干（香干）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 299
+iron: 5.7
+zinc: 1.59
+vitaminA: 3
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豆腐花
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 175
+iron: 3.3
+zinc: 0.75
+vitaminA: 21
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豆腐卷
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 156
+iron: 6.1
+zinc: 2.76
+vitaminA: 15
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豆腐脑
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 18
+iron: 0.9
+zinc: 0.49
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豆腐皮
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 239
+iron: 11.7
+zinc: 4.08
+vitaminA: 23
+vitaminC: 0
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豆腐丝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 204
+iron: 9.1
+zinc: 2.04
+vitaminA: 3
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豆腐丝（油）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 152
+iron: 5
+zinc: 2.98
+vitaminA: 2
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豆肝尖
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 7.4
+zinc: 1.9
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豆浆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 0.4
+zinc: 0.28
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豆浆（甜）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 27
+iron: 0.5
+zinc: 0.27
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豆奶
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 23
+iron: 0.6
+zinc: 0.24
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豆汁
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 0.4
+zinc: 0.11
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 腐竹
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 77
+iron: 16.5
+zinc: 3.69
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 黄豆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 191
+iron: 8.2
+zinc: 3.34
+vitaminA: 18
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豇豆（干，紫）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 67
+iron: 7.9
+zinc: 1.61
+vitaminA: 2
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 豇豆（煮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 29
+iron: 3.4
+zinc: 
+vitaminA: 1
+vitaminC: 1
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 烤麸
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 30
+iron: 2.7
+zinc: 1.19
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 千张
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 313
+iron: 6.4
+zinc: 2.52
+vitaminA: 3
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 素大肠
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 445
+iron: 3.8
+zinc: 4.03
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 素火腿
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 7.3
+zinc: 1.96
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 素鸡
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 319
+iron: 5.3
+zinc: 1.74
+vitaminA: 5
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 素鸡丝卷
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 103
+iron: 6
+zinc: 1.52
+vitaminA: 3
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 酸豆奶
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 32
+iron: 0.4
+zinc: 0.21
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 豌豆（花）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 106
+iron: 4.4
+zinc: 2.47
+vitaminA: 20
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 豌豆（煮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 29
+iron: 2.3
+zinc: 
+vitaminA: 3
+vitaminC: 14
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鹰嘴豆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 150
+iron: 3.4
+zinc: 1.5
+vitaminA: 7
+vitaminC: 3.5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 油豆腐
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 147
+iron: 5.2
+zinc: 2.03
+vitaminA: 3
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 枝竹
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 49
+iron: 10.8
+zinc: 3.2
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 大豆
+===
+type: food-profile
+food: 菠萝蜜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 18
+iron: 1.6
+zinc: 0.54
+vitaminA: 
+vitaminC: 16
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 核桃
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 10
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 胡麻子
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 228
+iron: 19.7
+zinc: 4.84
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 花生
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 3.4
+zinc: 1.79
+vitaminA: 1
+vitaminC: 14
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 花生（炒）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 47
+iron: 1.5
+zinc: 2.03
+vitaminA: 5
+vitaminC: 0
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 花生（烤）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 79
+iron: 2.1
+zinc: 3.61
+vitaminA: 4
+vitaminC: 
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 花生仁
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 39
+iron: 2.1
+zinc: 2.5
+vitaminA: 3
+vitaminC: 2
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 花生仁（炒）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 284
+iron: 6.9
+zinc: 2.82
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 花生仁（油炸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 20
+iron: 1.6
+zinc: 3.16
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 开心果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 108
+iron: 4.4
+zinc: 3.11
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 葵花子
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 72
+iron: 5.7
+zinc: 6.03
+vitaminA: 3
+vitaminC: 0
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 葵花子（炒，咸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 72
+iron: 6.1
+zinc: 5.91
+vitaminA: 3
+vitaminC: 0
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 葵花子（原味）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 112
+iron: 6.4
+zinc: 7.45
+vitaminA: 4
+vitaminC: 
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 葵花子仁
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 115
+iron: 2.9
+zinc: 0.5
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 栗子
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 19
+iron: 0.2
+zinc: 8
+vitaminA: 4
+vitaminC: 24.2
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 栗子仁
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 1.1
+zinc: 0.76
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 毛核桃
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 40
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 南瓜子
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 26
+iron: 9.1
+zinc: 7.77
+vitaminA: 7
+vitaminC: 
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 南瓜子（炒）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 37
+iron: 6.5
+zinc: 7.12
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 南瓜子仁
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 16
+iron: 1.5
+zinc: 2.57
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 芡实米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 0.4
+zinc: 
+vitaminA: 
+vitaminC: 6
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 山核桃
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 132
+iron: 6
+zinc: 7.07
+vitaminA: 11
+vitaminC: 
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 松子
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 3
+iron: 5.9
+zinc: 9.02
+vitaminA: 3
+vitaminC: 
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 松子（炒）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 161
+iron: 5.2
+zinc: 5.49
+vitaminA: 3
+vitaminC: 0
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 松子仁
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 78
+iron: 4.3
+zinc: 4.61
+vitaminA: 1
+vitaminC: 
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 西瓜子
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 392
+iron: 4.4
+zinc: 5.88
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 西瓜子（炒）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 28
+iron: 8.2
+zinc: 6.76
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 西瓜子仁
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 0
+iron: 4.7
+zinc: 0.39
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 香榧
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 83
+iron: 1.8
+zinc: 1.94
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 橡实
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 112
+iron: 5.8
+zinc: 
+vitaminA: 
+vitaminC: 7
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 杏仁
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 97
+iron: 2.2
+zinc: 4.3
+vitaminA: 
+vitaminC: 26
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 杏仁（大杏仁）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 49
+iron: 1.2
+zinc: 4.06
+vitaminA: 
+vitaminC: 26
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 杏仁（原味）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 248
+iron: 4.3
+zinc: 3.36
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 腰果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 19
+iron: 7.4
+zinc: 5.3
+vitaminA: 4
+vitaminC: 
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 榛子
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 95
+iron: 3.8
+zinc: 2.25
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 榛子（炒）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 815
+iron: 5.1
+zinc: 3.75
+vitaminA: 9
+vitaminC: 
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 榛子仁
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 86
+iron: 4.2
+zinc: 2.22
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 坚果
+===
+type: food-profile
+food: 芝麻子（白）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 620
+iron: 14.1
+zinc: 4.21
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 芝麻子（黑）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 780
+iron: 22.7
+zinc: 6.13
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 种子类
+===
+type: food-profile
+food: 纯牛奶（低脂）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 66
+iron: 0.2
+zinc: 0.3
+vitaminA: 6
+vitaminC: 0
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 纯牛奶（全脂）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 107
+iron: 0.3
+zinc: 0.28
+vitaminA: 54
+vitaminC: 0
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 纯牛奶（脱脂）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 75
+iron: 0.3
+zinc: 0.54
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 低脂奶酪
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 522
+iron: 0.2
+zinc: 3.41
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 调制乳（低脂）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 119
+iron: 0.2
+zinc: 0.18
+vitaminA: 33
+vitaminC: 0
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 调制乳（全脂）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 139
+iron: 2.5
+zinc: 0.19
+vitaminA: 40
+vitaminC: 0
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 调制乳（脱脂）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 110
+iron: 0.2
+zinc: 0.17
+vitaminA: 68
+vitaminC: 0
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 奶酪
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 799
+iron: 2.4
+zinc: 6.97
+vitaminA: 152
+vitaminC: 
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 奶酪（儿童奶酪条）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 286
+iron: 0.8
+zinc: 3.26
+vitaminA: 218
+vitaminC: 0
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 奶酪（无限欢酪）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 191
+iron: 0.3
+zinc: 1.2
+vitaminA: 184
+vitaminC: 
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 乳酪（全脂软酪）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 110
+iron: 0.1
+zinc: 0.7
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 乳酪（羊乳酪）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 360
+iron: 0.2
+zinc: 0.9
+vitaminA: 223
+vitaminC: 0
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 乳酪（中脂软酪）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 209
+vitaminC: 0
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 酸奶
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 140
+iron: 0.2
+zinc: 0.54
+vitaminA: 19
+vitaminC: 1
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 酸奶（全脂）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 128
+iron: 0.3
+zinc: 0.43
+vitaminA: 23
+vitaminC: 1.3
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 酸奶（脱脂）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 146
+iron: 0.1
+zinc: 0.51
+vitaminA: 0
+vitaminC: 1
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 驼奶
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 81
+iron: 0.1
+zinc: 0.5
+vitaminA: 96
+vitaminC: 
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 鲜驴奶
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 79
+iron: 0
+zinc: 0.21
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 鲜牛奶（全脂）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 114
+iron: 0.2
+zinc: 0.2
+vitaminA: 105
+vitaminC: 0
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 鲜驼奶
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 50
+iron: 0.1
+zinc: 0.51
+vitaminA: 65
+vitaminC: 
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 羊乳
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 82
+iron: 0.5
+zinc: 0.29
+vitaminA: 84
+vitaminC: 
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 硬质干酪
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 731
+iron: 0.3
+zinc: 4.1
+vitaminA: 312
+vitaminC: 0
+sodium: 
+allergens: 乳制品
+===
+type: food-profile
+food: 白菜薹
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 96
+iron: 2.8
+zinc: 0.87
+vitaminA: 80
+vitaminC: 44
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 白凤菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 41
+iron: 1.8
+zinc: 0.23
+vitaminA: 89
+vitaminC: 6
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 白萝卜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 47
+iron: 0.2
+zinc: 0.14
+vitaminA: 0
+vitaminC: 19
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 白萝卜（圆）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 25
+iron: 0.3
+zinc: 0.12
+vitaminA: 0
+vitaminC: 16
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 白蘑菇
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 1
+zinc: 0.6
+vitaminA: 
+vitaminC: 0.1
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 百合
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 1
+zinc: 0.5
+vitaminA: 
+vitaminC: 18
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 抱子甘蓝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 59
+iron: 0.6
+zinc: 0.35
+vitaminA: 3
+vitaminC: 38
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 北风菌
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 3
+iron: 1.5
+zinc: 0.47
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 荸荠
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.6
+zinc: 0.34
+vitaminA: 3
+vitaminC: 7
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鞭笋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 17
+iron: 2.5
+zinc: 0.64
+vitaminA: 
+vitaminC: 7
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 扁豆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 57
+iron: 0.5
+zinc: 0.26
+vitaminA: 5
+vitaminC: 2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 卞萝卜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 39
+iron: 0.3
+zinc: 0.23
+vitaminA: 0
+vitaminC: 5.6
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 菠菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 66
+iron: 2.9
+zinc: 0.85
+vitaminA: 243
+vitaminC: 32
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 彩椒
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 0.5
+zinc: 0.18
+vitaminA: 66
+vitaminC: 104
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 菜瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 20
+iron: 0.5
+zinc: 0.1
+vitaminA: 2
+vitaminC: 12
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 菜花（白色）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 31
+iron: 0.4
+zinc: 0.17
+vitaminA: 1
+vitaminC: 32
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 蚕豆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 16
+iron: 3.5
+zinc: 1.37
+vitaminA: 26
+vitaminC: 16
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 草菇
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 17
+iron: 1.3
+zinc: 0.6
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 春笋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 2.4
+zinc: 0.43
+vitaminA: 3
+vitaminC: 5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 莼菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 42
+iron: 2.4
+zinc: 0.67
+vitaminA: 55
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 慈姑
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 2.2
+zinc: 0.99
+vitaminA: 
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 葱（小葱）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 72
+iron: 1.3
+zinc: 0.35
+vitaminA: 70
+vitaminC: 21
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 大白菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 57
+iron: 0.8
+zinc: 0.46
+vitaminA: 7
+vitaminC: 37.5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 大白菜（青白口）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 35
+iron: 0.6
+zinc: 0.61
+vitaminA: 7
+vitaminC: 28
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 大白菜（小白口）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 45
+iron: 0.9
+zinc: 0.31
+vitaminA: 3
+vitaminC: 19
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 大葱
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 63
+iron: 0.6
+zinc: 0.29
+vitaminA: 5
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 大葱（红皮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 24
+iron: 0
+zinc: 0.13
+vitaminA: 4
+vitaminC: 8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 大蒜（白皮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 39
+iron: 1.2
+zinc: 0.88
+vitaminA: 3
+vitaminC: 7
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 大蒜（紫皮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 1.3
+zinc: 0.64
+vitaminA: 2
+vitaminC: 7
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 刀豆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 49
+iron: 4.6
+zinc: 0.84
+vitaminA: 18
+vitaminC: 15
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 地衣（水浸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 21.1
+zinc: 5
+vitaminA: 18
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 冬瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 0.1
+zinc: 0.1
+vitaminA: 0
+vitaminC: 16
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 冬寒菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 82
+iron: 2.4
+zinc: 1.37
+vitaminA: 599
+vitaminC: 20
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 冬笋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 22
+iron: 0.1
+zinc: 
+vitaminA: 7
+vitaminC: 1
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 豆瓣菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 30
+iron: 1
+zinc: 0.69
+vitaminA: 796
+vitaminC: 52
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 豆角
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 29
+iron: 1.5
+zinc: 0.54
+vitaminA: 17
+vitaminC: 18
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 豆角（白）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 26
+iron: 0.8
+zinc: 0.6
+vitaminA: 48
+vitaminC: 39
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 发芽豆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 41
+iron: 5
+zinc: 0.72
+vitaminA: 
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 番茄
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.2
+zinc: 0.12
+vitaminA: 31
+vitaminC: 14
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 番杏
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 136
+iron: 0.8
+zinc: 0.36
+vitaminA: 52
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 方瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 40
+iron: 0.2
+zinc: 0.97
+vitaminA: 12
+vitaminC: 2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 飞碟瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 32
+iron: 0.4
+zinc: 0.2
+vitaminA: 4
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 分葱
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 85
+iron: 0.9
+zinc: 
+vitaminA: 
+vitaminC: 24
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 佛手瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 17
+iron: 0.1
+zinc: 0.08
+vitaminA: 2
+vitaminC: 8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 盖菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 76
+iron: 0.5
+zinc: 0.47
+vitaminA: 41
+vitaminC: 14
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 干巴菌
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 21
+zinc: 0.78
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 根芹
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 79
+iron: 0.5
+zinc: 0.58
+vitaminA: 2
+vitaminC: 1
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 观达菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 76
+iron: 1.3
+zinc: 0.18
+vitaminA: 39
+vitaminC: 6.4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 海带
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 348
+iron: 4.7
+zinc: 0.65
+vitaminA: 20
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 海带（浸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 241
+iron: 3.3
+zinc: 0.66
+vitaminA: 26
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 海带菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 201
+iron: 2.3
+zinc: 4.93
+vitaminA: 34
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 荷兰豆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 51
+iron: 0.9
+zinc: 0.5
+vitaminA: 40
+vitaminC: 16
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 黑豆苗
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 58
+iron: 1
+zinc: 0.36
+vitaminA: 10
+vitaminC: 9
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红菜薹
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 26
+iron: 2.5
+zinc: 0.9
+vitaminA: 7
+vitaminC: 57
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红旦旦萝卜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 2.9
+zinc: 0.32
+vitaminA: 0
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红菱
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 51
+iron: 1.3
+zinc: 1.25
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红萝卜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 2.8
+zinc: 0.69
+vitaminA: 0
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红奶浆菌
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 5.9
+zinc: 0.42
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红薯叶
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 180
+iron: 1.2
+zinc: 0.21
+vitaminA: 113
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红心萝卜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 86
+iron: 0.9
+zinc: 0.74
+vitaminA: 7
+vitaminC: 20
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 胡萝卜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 27
+iron: 0.3
+zinc: 0.22
+vitaminA: 342
+vitaminC: 9
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 胡萝卜（红）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 32
+iron: 1
+zinc: 0.23
+vitaminA: 344
+vitaminC: 13
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 胡萝卜（黄）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 32
+iron: 0.5
+zinc: 0.14
+vitaminA: 344
+vitaminC: 16
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 胡萝卜缨（红）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 350
+iron: 8.1
+zinc: 0.67
+vitaminA: 81
+vitaminC: 41
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 葫芦
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 16
+iron: 0.4
+zinc: 0.14
+vitaminA: 3
+vitaminC: 11
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 葫子
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 49
+iron: 0
+zinc: 0.56
+vitaminA: 82
+vitaminC: 29
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 花叶萝卜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 16
+iron: 3.1
+zinc: 0.74
+vitaminA: 0
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 黄豆芽
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 21
+iron: 0.9
+zinc: 0.54
+vitaminA: 3
+vitaminC: 8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 黄瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 24
+iron: 0.5
+zinc: 0.18
+vitaminA: 8
+vitaminC: 9
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 黄金西葫芦
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 33
+iron: 0.4
+zinc: 0.22
+vitaminA: 14
+vitaminC: 13.3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 黄茎瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 0.29
+vitaminA: 57
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 茴香
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 154
+iron: 1.2
+zinc: 0.73
+vitaminA: 201
+vitaminC: 26
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡枞
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 1.8
+zinc: 0.46
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡枞（油炸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 28
+iron: 31.1
+zinc: 3.26
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡枞花
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 4.7
+zinc: 0.44
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡毛菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 78
+iron: 2.1
+zinc: 0.31
+vitaminA: 69
+vitaminC: 24
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸡油菌
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 2.2
+zinc: 0.54
+vitaminA: 124
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 荠菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 294
+iron: 5.4
+zinc: 0.68
+vitaminA: 216
+vitaminC: 43
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 茄子
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 24
+iron: 0.5
+zinc: 0.23
+vitaminA: 4
+vitaminC: 5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 茄子（绿皮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 0.1
+zinc: 0.24
+vitaminA: 10
+vitaminC: 7
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 茄子（圆）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 1.8
+zinc: 0.29
+vitaminA: 0
+vitaminC: 1
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 豇豆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 62
+iron: 0.8
+zinc: 0.38
+vitaminA: 44
+vitaminC: 13
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 豇豆（长）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 42
+iron: 1
+zinc: 0.94
+vitaminA: 10
+vitaminC: 18
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 茭白
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.4
+zinc: 0.33
+vitaminA: 5
+vitaminC: 5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 节瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.1
+zinc: 0.08
+vitaminA: 
+vitaminC: 39
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 结球甘蓝（绿）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 28
+iron: 0.2
+zinc: 0.12
+vitaminA: 1
+vitaminC: 16
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 结球甘蓝（紫）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 65
+iron: 0.4
+zinc: 0.16
+vitaminA: 
+vitaminC: 26
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 结球菊苣（红）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 78
+iron: 0.8
+zinc: 0.39
+vitaminA: 9
+vitaminC: 2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芥菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 230
+iron: 3.2
+zinc: 0.7
+vitaminA: 26
+vitaminC: 31
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芥菜（大叶）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 28
+iron: 1
+zinc: 0.41
+vitaminA: 142
+vitaminC: 72
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芥菜（茎用）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 23
+iron: 0.7
+zinc: 0.25
+vitaminA: 23
+vitaminC: 7
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芥菜头
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 65
+iron: 0.8
+zinc: 0.39
+vitaminA: 
+vitaminC: 34
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芥蓝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 121
+iron: 1
+zinc: 0.4
+vitaminA: 
+vitaminC: 37
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 金瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 17
+iron: 0.9
+zinc: 0.17
+vitaminA: 5
+vitaminC: 2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 金丝瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 25
+iron: 0.3
+zinc: 1.77
+vitaminA: 1
+vitaminC: 1
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 金针菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 301
+iron: 8.1
+zinc: 3.99
+vitaminA: 153
+vitaminC: 10
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 金针菇
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 1.4
+zinc: 0.39
+vitaminA: 3
+vitaminC: 2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 韭菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 44
+iron: 0.7
+zinc: 0.25
+vitaminA: 133
+vitaminC: 2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 韭黄（韭芽，黄色）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 25
+iron: 1.7
+zinc: 0.33
+vitaminA: 22
+vitaminC: 15
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 韭薹
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 4.2
+zinc: 1.34
+vitaminA: 40
+vitaminC: 1
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 菊苣
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 52
+iron: 0.8
+zinc: 0.79
+vitaminA: 103
+vitaminC: 7
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 口蘑（白蘑）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 169
+iron: 19.4
+zinc: 9.04
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 苦菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 66
+iron: 9.4
+zinc: 0.86
+vitaminA: 45
+vitaminC: 19
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 苦瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 0.7
+zinc: 0.36
+vitaminA: 8
+vitaminC: 56
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 辣椒（红，尖，干）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 6
+zinc: 8.21
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 辣椒（红，小）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 37
+iron: 1.4
+zinc: 0.3
+vitaminA: 116
+vitaminC: 144
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 辣椒（小红尖辣椒）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 29
+iron: 0.6
+zinc: 0.33
+vitaminA: 
+vitaminC: 86
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 菱角（老）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 0.6
+zinc: 0.62
+vitaminA: 1
+vitaminC: 13
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 龙豆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 147
+iron: 1.3
+zinc: 0.46
+vitaminA: 43
+vitaminC: 11
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 龙牙豆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 30
+iron: 0.8
+zinc: 0.47
+vitaminA: 43
+vitaminC: 12
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 垅船豆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 37
+iron: 1.3
+zinc: 0.22
+vitaminA: 7
+vitaminC: 13
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芦笋（绿）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 1.4
+zinc: 0.55
+vitaminA: 2
+vitaminC: 7
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芦笋（紫）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 0.4
+zinc: 0.42
+vitaminA: 23
+vitaminC: 8.3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 绿豆芽
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 0.3
+zinc: 0.2
+vitaminA: 1
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 萝卜缨（白）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 77
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 萝卜缨（青）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 110
+iron: 1.4
+zinc: 0.3
+vitaminA: 17
+vitaminC: 41
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 萝卜缨（小萝卜）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 238
+iron: 0.2
+zinc: 0.29
+vitaminA: 59
+vitaminC: 51
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 落葵
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 166
+iron: 3.2
+zinc: 0.32
+vitaminA: 168
+vitaminC: 34
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 毛豆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 135
+iron: 3.5
+zinc: 1.73
+vitaminA: 11
+vitaminC: 27
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 毛笋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 16
+iron: 0.9
+zinc: 0.47
+vitaminA: 
+vitaminC: 9
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 迷你黄瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 20
+iron: 0.3
+zinc: 0.17
+vitaminA: 3
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 面西胡瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 0.8
+zinc: 0.25
+vitaminA: 48
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 蘑菇（鲜蘑）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 1.2
+zinc: 0.92
+vitaminA: 1
+vitaminC: 2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 奶白菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 66
+iron: 1
+zinc: 0.28
+vitaminA: 95
+vitaminC: 37.4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 奶柿子
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 15
+iron: 0.4
+zinc: 0.14
+vitaminA: 44
+vitaminC: 8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 南瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 16
+iron: 0.4
+zinc: 0.14
+vitaminA: 74
+vitaminC: 8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 南瓜（栗面）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 16
+iron: 0.4
+zinc: 0.22
+vitaminA: 127
+vitaminC: 5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 南瓜藤
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 1.1
+zinc: 0.35
+vitaminA: 35
+vitaminC: 13.5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛肝菌
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 1.4
+zinc: 1.07
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛肝菌（白）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 2.1
+zinc: 0.98
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛肝菌（黑）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 2.1
+zinc: 1.19
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 牛眼睛菌
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 4.1
+zinc: 1.81
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 藕
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 18
+iron: 0.3
+zinc: 0.24
+vitaminA: 0
+vitaminC: 19
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 瓢儿白
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 59
+iron: 1.8
+zinc: 0.54
+vitaminA: 100
+vitaminC: 10
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 苤蓝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 25
+iron: 0.3
+zinc: 0.17
+vitaminA: 2
+vitaminC: 41
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 平菇
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 1
+zinc: 0.61
+vitaminA: 1
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 蒲菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 53
+iron: 0.2
+zinc: 
+vitaminA: 1
+vitaminC: 6
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芹菜（茎）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 15
+iron: 0.2
+zinc: 0.14
+vitaminA: 2
+vitaminC: 2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芹菜茎
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 80
+iron: 1.2
+zinc: 0.24
+vitaminA: 28
+vitaminC: 8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芹菜叶
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 40
+iron: 0.6
+zinc: 1.14
+vitaminA: 244
+vitaminC: 22
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 青萝卜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 47
+iron: 0.3
+zinc: 0.16
+vitaminA: 7
+vitaminC: 7
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 青蒜（青葱）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 24
+iron: 0.8
+zinc: 0.23
+vitaminA: 49
+vitaminC: 16
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 青头菌
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 1.4
+zinc: 0.67
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 琼脂
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 100
+iron: 7
+zinc: 6.25
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 秋黄瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 0.2
+zinc: 0.17
+vitaminA: 3
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 秋葵
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 101
+iron: 0.2
+zinc: 0.24
+vitaminA: 20
+vitaminC: 7.2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 球茎茴香
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 76
+iron: 0.4
+zinc: 0.18
+vitaminA: 1
+vitaminC: 3.3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 软化白菊苣
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 0.2
+zinc: 0.24
+vitaminA: 1
+vitaminC: 1
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 三七尖
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 57
+iron: 0.1
+zinc: 2.26
+vitaminA: 14
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 蛇瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 191
+iron: 1.2
+zinc: 0.42
+vitaminA: 2
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 生菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 0.2
+zinc: 0.12
+vitaminA: 2
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 双孢蘑菇
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 0.9
+zinc: 6.6
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 水萝卜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 0.49
+vitaminA: 21
+vitaminC: 45
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 水芹菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 38
+iron: 6.9
+zinc: 0.38
+vitaminA: 63
+vitaminC: 5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 丝瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 37
+iron: 0.3
+zinc: 0.22
+vitaminA: 13
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 四季豆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 43
+iron: 0.6
+zinc: 0.33
+vitaminA: 8
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 四季豆（菜豆）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 42
+iron: 1.5
+zinc: 0.23
+vitaminA: 35
+vitaminC: 6
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 四棱豆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 61
+iron: 0.5
+zinc: 0.31
+vitaminA: 34
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 酸白菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 48
+iron: 0.3
+zinc: 0.03
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 蒜黄（黄色）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 24
+iron: 1.3
+zinc: 0.33
+vitaminA: 23
+vitaminC: 18
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 蒜苗（绿色，青蒜）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 29
+iron: 1.4
+zinc: 0.46
+vitaminA: 23
+vitaminC: 35
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 蒜薹（圆）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 19
+iron: 4.2
+zinc: 1.04
+vitaminA: 40
+vitaminC: 1
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 棠梨花
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 65
+iron: 2.2
+zinc: 0.55
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 甜菜根
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 56
+iron: 0.9
+zinc: 0.31
+vitaminA: 
+vitaminC: 8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 甜菜叶
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 117
+iron: 3.3
+zinc: 0.38
+vitaminA: 305
+vitaminC: 30
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 甜脆荷兰豆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 65
+iron: 0.7
+zinc: 0.39
+vitaminA: 21
+vitaminC: 24
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 甜椒
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 6
+vitaminC: 130
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 茼蒿
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 73
+iron: 2.5
+zinc: 0.35
+vitaminA: 126
+vitaminC: 18
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 娃娃菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 78
+iron: 0.4
+zinc: 0.35
+vitaminA: 4
+vitaminC: 12
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 豌豆（带荚）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 21
+iron: 1.7
+zinc: 1.29
+vitaminA: 18
+vitaminC: 14
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 豌豆尖
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 17
+iron: 5.1
+zinc: 0.93
+vitaminA: 226
+vitaminC: 11
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 豌豆苗
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 15
+iron: 0.5
+zinc: 0.42
+vitaminA: 28
+vitaminC: 8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 蕹菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 115
+iron: 1
+zinc: 0.27
+vitaminA: 143
+vitaminC: 5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 莴笋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 23
+iron: 0.9
+zinc: 0.33
+vitaminA: 13
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 莴笋叶
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 0.2
+zinc: 0.19
+vitaminA: 2
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 乌菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 186
+iron: 3
+zinc: 0.7
+vitaminA: 84
+vitaminC: 45
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 乌塌菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 43
+iron: 1.6
+zinc: 0.25
+vitaminA: 131
+vitaminC: 33.9
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 西葫芦
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 15
+iron: 0.3
+zinc: 0.12
+vitaminA: 3
+vitaminC: 6
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 西兰花
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 50
+iron: 0.9
+zinc: 0.46
+vitaminA: 13
+vitaminC: 56
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 西芹
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 36
+iron: 0.2
+zinc: 0.1
+vitaminA: 2
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 细香葱
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 72
+iron: 1.3
+zinc: 0.22
+vitaminA: 10
+vitaminC: 9
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 苋菜（绿）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 187
+iron: 5.4
+zinc: 0.8
+vitaminA: 176
+vitaminC: 47
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 苋菜（紫）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 178
+iron: 2.9
+zinc: 0.7
+vitaminA: 124
+vitaminC: 30
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 香菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 101
+iron: 2.9
+zinc: 0.45
+vitaminA: 97
+vitaminC: 48
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 香菇
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 0.3
+zinc: 0.66
+vitaminA: 
+vitaminC: 1
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 香瓜茄
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 0.2
+zinc: 0.08
+vitaminA: 2
+vitaminC: 60
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 香杏丁蘑（干，大）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 17
+iron: 113.2
+zinc: 7.78
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 小白菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 117
+iron: 1.3
+zinc: 0.23
+vitaminA: 154
+vitaminC: 64
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 小水萝卜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 32
+iron: 0.4
+zinc: 0.21
+vitaminA: 2
+vitaminC: 22
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 小西胡瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 0.2
+zinc: 0.1
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 薤白
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 100
+iron: 4.6
+zinc: 
+vitaminA: 8
+vitaminC: 36
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 杏鲍菇
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 0.5
+zinc: 0.39
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 洋葱
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 24
+iron: 0.6
+zinc: 0.23
+vitaminA: 2
+vitaminC: 8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 洋丝瓜苗
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 77
+iron: 3.1
+zinc: 0.44
+vitaminA: 
+vitaminC: 4.6
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 叶甜菜（白梗）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 48
+iron: 0.6
+zinc: 0.22
+vitaminA: 
+vitaminC: 7.4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 樱桃番茄
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 0.3
+zinc: 0.2
+vitaminA: 28
+vitaminC: 33
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 樱桃萝卜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 18
+iron: 0.4
+zinc: 0.18
+vitaminA: 2
+vitaminC: 14
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 樱桃萝卜缨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 56
+iron: 3.9
+zinc: 0.4
+vitaminA: 120
+vitaminC: 14
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 油菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 148
+iron: 0.9
+zinc: 0.31
+vitaminA: 90
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 油菜（黑）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 191
+iron: 5.9
+zinc: 1.27
+vitaminA: 122
+vitaminC: 24
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 油菜（小）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 153
+iron: 3.9
+zinc: 0.87
+vitaminA: 122
+vitaminC: 7
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 油菜薹
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 156
+iron: 2.8
+zinc: 0.72
+vitaminA: 45
+vitaminC: 65
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 油菜心
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 74
+iron: 0.6
+zinc: 0.19
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 油豆角
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 69
+iron: 1.9
+zinc: 0.38
+vitaminA: 13
+vitaminC: 11
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 油麦菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 60
+iron: 0.5
+zinc: 0.24
+vitaminA: 63
+vitaminC: 2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 羽衣甘蓝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 66
+iron: 1.6
+zinc: 0.56
+vitaminA: 364
+vitaminC: 63
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 玉兰片
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 42
+iron: 3.6
+zinc: 0.23
+vitaminA: 
+vitaminC: 1
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 圆白菜，卷心菜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 49
+iron: 0.6
+zinc: 0.25
+vitaminA: 6
+vitaminC: 40
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芸豆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 88
+iron: 1
+zinc: 1.04
+vitaminA: 20
+vitaminC: 9
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 榛蘑（半干）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 25.1
+zinc: 6.79
+vitaminA: 3
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 竹笋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 0.5
+zinc: 0.33
+vitaminA: 
+vitaminC: 5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 紫菜头
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 16
+iron: 0.5
+zinc: 0.31
+vitaminA: 0
+vitaminC: 1
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芭蕉
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 0.3
+zinc: 0.16
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 白粉桃
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 9
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 白兰瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 24
+iron: 0.9
+zinc: 
+vitaminA: 3
+vitaminC: 14
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 菠萝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 0.6
+zinc: 0.14
+vitaminA: 2
+vitaminC: 18
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 布朗
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 0.2
+zinc: 0.1
+vitaminA: 4
+vitaminC: 2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 草莓
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 18
+iron: 1.8
+zinc: 0.14
+vitaminA: 3
+vitaminC: 47
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 橙
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 20
+iron: 0.4
+zinc: 0.14
+vitaminA: 13
+vitaminC: 33
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 刺梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 68
+iron: 2.9
+zinc: 
+vitaminA: 242
+vitaminC: 2585
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 醋栗
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 25
+iron: 0.3
+zinc: 0.12
+vitaminA: 
+vitaminC: 28
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 吊蛋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 0.2
+zinc: 0.39
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 冬果梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 2
+vitaminC: 6
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 冬枣
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 16
+iron: 0.2
+zinc: 0.19
+vitaminA: 0
+vitaminC: 243
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鹅黄梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 1
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鳄梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 1
+zinc: 0.42
+vitaminA: 31
+vitaminC: 8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 番石榴
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 0.2
+zinc: 0.21
+vitaminA: 
+vitaminC: 68
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 伏苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 15
+iron: 0.3
+zinc: 0.06
+vitaminA: 
+vitaminC: 2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 福橘
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 27
+iron: 0.8
+zinc: 0.22
+vitaminA: 50
+vitaminC: 11
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 橄榄（白榄）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 49
+iron: 0.2
+zinc: 0.25
+vitaminA: 11
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 高山白桃
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 0.8
+zinc: 0.13
+vitaminA: 2
+vitaminC: 10
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 桂圆
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 0.2
+zinc: 0.4
+vitaminA: 2
+vitaminC: 43
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 桂圆肉
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 39
+iron: 3.9
+zinc: 0.65
+vitaminA: 
+vitaminC: 27
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 国光苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 0.3
+zinc: 0.14
+vitaminA: 5
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 哈密瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0
+zinc: 0.13
+vitaminA: 77
+vitaminC: 12
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 海棠果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 15
+iron: 0.4
+zinc: 0.04
+vitaminA: 59
+vitaminC: 20
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 旱久保桃
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 0.2
+zinc: 0.13
+vitaminA: 1
+vitaminC: 10
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 旱苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 荷柿
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 0.2
+zinc: 0.18
+vitaminA: 34
+vitaminC: 11
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 黑醋栗
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 55
+iron: 1.5
+zinc: 0.27
+vitaminA: 
+vitaminC: 181
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 黑枣（无核）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 108
+iron: 1.2
+zinc: 0.44
+vitaminA: 3
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 黑枣（有核）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 42
+iron: 3.7
+zinc: 1.71
+vitaminA: 
+vitaminC: 6
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红富士苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 3
+iron: 0.7
+zinc: 
+vitaminA: 5
+vitaminC: 2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 52
+iron: 0.9
+zinc: 0.28
+vitaminA: 8
+vitaminC: 53
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红毛丹
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 0.3
+zinc: 0.24
+vitaminA: 0
+vitaminC: 35
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红玫瑰葡萄
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 17
+iron: 0.3
+zinc: 0.17
+vitaminA: 
+vitaminC: 5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红提子葡萄
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 0.2
+zinc: 0.06
+vitaminA: 1
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红香蕉苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 0.6
+zinc: 0.02
+vitaminA: 8
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红肖梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 0.4
+zinc: 0.04
+vitaminA: 1
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红星苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 0.2
+zinc: 0.02
+vitaminA: 1
+vitaminC: 1
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红玉苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 1
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红元帅苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 0.3
+zinc: 0.09
+vitaminA: 3
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 黄河蜜瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 15
+vitaminC: 15
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 黄皮果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 0
+iron: 0.4
+zinc: 0.32
+vitaminA: 
+vitaminC: 35
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 黄香蕉苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 0.3
+zinc: 0.02
+vitaminA: 2
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 黄元帅苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 0.3
+zinc: 0.03
+vitaminA: 8
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 火龙果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 0.3
+zinc: 0.29
+vitaminA: 0
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 金红桃
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 9
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 金塔寺瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 18
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 金元帅苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 0.2
+zinc: 0.11
+vitaminA: 8
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 锦丰梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 2
+vitaminC: 6
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 京白梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 0.3
+zinc: 0.47
+vitaminA: 
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 酒枣
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 75
+iron: 1.4
+zinc: 0.43
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 橘（金橘）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 56
+iron: 1
+zinc: 0.21
+vitaminA: 31
+vitaminC: 35
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 橘（四川红橘）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 42
+iron: 0.5
+zinc: 0.17
+vitaminA: 15
+vitaminC: 33
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 橘饼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 125
+iron: 0.8
+zinc: 0.21
+vitaminA: 22
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 橘柑子
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 24
+iron: 0.2
+zinc: 0.13
+vitaminA: 41
+vitaminC: 35
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 库尔勒香梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 22
+iron: 1.2
+zinc: 2.61
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 莱阳梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 0.4
+zinc: 0.02
+vitaminA: 
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 乐陵枣
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 34
+iron: 2.9
+zinc: 1.01
+vitaminA: 
+vitaminC: 54
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 0.4
+zinc: 0.1
+vitaminA: 2
+vitaminC: 5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 梨（巴梨）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 0.2
+zinc: 0.02
+vitaminA: 1
+vitaminC: 11
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 李子
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 0.6
+zinc: 0.14
+vitaminA: 13
+vitaminC: 5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 李子杏
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 3
+iron: 0.2
+zinc: 0.23
+vitaminA: 7
+vitaminC: 16
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 荔枝
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 0.4
+zinc: 0.17
+vitaminA: 1
+vitaminC: 41
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 灵蜜瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 0.5
+zinc: 0
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 榴莲
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.3
+zinc: 0.16
+vitaminA: 2
+vitaminC: 2.8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芦橘
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 45
+iron: 1.3
+zinc: 0.1
+vitaminA: 43
+vitaminC: 19
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 麻醉瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 17
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 马蹄黄梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 0.1
+zinc: 0.05
+vitaminA: 
+vitaminC: 10
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芒果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 0.2
+zinc: 0.09
+vitaminA: 75
+vitaminC: 23
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芒果（大头）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 0.5
+zinc: 0.14
+vitaminA: 173
+vitaminC: 14
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 梅
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 密云小枣
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 80
+iron: 2.7
+zinc: 0.65
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 蜜橘
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 19
+iron: 0.2
+zinc: 0.1
+vitaminA: 138
+vitaminC: 19
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 蜜桃
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.2
+zinc: 0.15
+vitaminA: 1
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 蜜枣
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 59
+iron: 3.5
+zinc: 0.25
+vitaminA: 3
+vitaminC: 55
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 面蛋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 206
+iron: 4.3
+zinc: 1.07
+vitaminA: 11
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 明月梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 0.4
+zinc: 0.08
+vitaminA: 
+vitaminC: 6
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 磨盘柿
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 0.2
+zinc: 0.2
+vitaminA: 8
+vitaminC: 10
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 木瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 17
+iron: 0.2
+zinc: 0.25
+vitaminA: 73
+vitaminC: 43
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 木梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.1
+zinc: 0.1
+vitaminA: 
+vitaminC: 5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 柠檬
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 101
+iron: 0.8
+zinc: 0.65
+vitaminA: 0
+vitaminC: 22
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 枇杷
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 17
+iron: 1.1
+zinc: 0.21
+vitaminA: 
+vitaminC: 8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.3
+zinc: 0.04
+vitaminA: 4
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 苹果梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.4
+zinc: 0.04
+vitaminA: 3
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 葡萄
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 0.4
+zinc: 0.16
+vitaminA: 3
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 葡萄（巨峰）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 0.6
+zinc: 0.14
+vitaminA: 3
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 葡萄（玫瑰香）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 0.1
+zinc: 0.03
+vitaminA: 2
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 葡萄干
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 52
+iron: 9.1
+zinc: 0.18
+vitaminA: 
+vitaminC: 5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 葡萄柚
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 21
+iron: 0.1
+zinc: 0.1
+vitaminA: 24
+vitaminC: 38
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 蒲桃
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.3
+zinc: 0.17
+vitaminA: 
+vitaminC: 25
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 青香蕉苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 0.2
+zinc: 0.04
+vitaminA: 2
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 庆丰桃
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 0.3
+zinc: 
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 秋里蒙苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 人参果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 0.2
+zinc: 0.09
+vitaminA: 4
+vitaminC: 12
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 软梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 25
+iron: 0.9
+zinc: 1.21
+vitaminA: 2
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 三湖红橘
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 33
+iron: 0.2
+zinc: 0.1
+vitaminA: 
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 桑葚
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 37
+iron: 0.4
+zinc: 0.26
+vitaminA: 3
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 桑葚（白）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 43
+iron: 0.4
+zinc: 0.27
+vitaminA: 3
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 桑葚（红）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 30
+iron: 0.3
+zinc: 0.25
+vitaminA: 2
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 沙果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 1
+zinc: 0.2
+vitaminA: 0
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 沙棘
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 104
+iron: 8.8
+zinc: 1.16
+vitaminA: 320
+vitaminC: 204
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 山竹
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 0.3
+zinc: 0.06
+vitaminA: 0
+vitaminC: 1.2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 蛇果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 0.1
+zinc: 0.08
+vitaminA: 1
+vitaminC: 2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 石榴
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 0.2
+zinc: 0.19
+vitaminA: 
+vitaminC: 8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 石榴（红粉皮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 16
+iron: 0.2
+zinc: 0.19
+vitaminA: 
+vitaminC: 13
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 石榴（青皮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 0.2
+zinc: 0.18
+vitaminA: 
+vitaminC: 8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 柿
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 0.2
+zinc: 0.08
+vitaminA: 10
+vitaminC: 30
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 柿饼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 54
+iron: 2.7
+zinc: 0.23
+vitaminA: 24
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 苏梅梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 0.9
+zinc: 0.16
+vitaminA: 
+vitaminC: 1
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 苏木梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 5
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 酥梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 11
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 酸刺
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 105
+iron: 11.7
+zinc: 1.1
+vitaminA: 13
+vitaminC: 74
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 酸梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 0.6
+zinc: 2.7
+vitaminA: 
+vitaminC: 14
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 酸木瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 20
+iron: 0.8
+zinc: 0.55
+vitaminA: 0
+vitaminC: 106
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 酸枣
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 435
+iron: 6.6
+zinc: 0.68
+vitaminA: 
+vitaminC: 900
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 桃
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 0.3
+zinc: 0.14
+vitaminA: 2
+vitaminC: 10
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 桃（黄桃）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 8
+vitaminC: 9
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 桃（久保桃）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 0.4
+zinc: 0.14
+vitaminA: 
+vitaminC: 8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 甜瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 0.7
+zinc: 0.09
+vitaminA: 3
+vitaminC: 15
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 晚桃（黄）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 0.3
+zinc: 0.17
+vitaminA: 2
+vitaminC: 11
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 倭锦苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.6
+zinc: 
+vitaminA: 4
+vitaminC: 1
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 无花果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 67
+iron: 0.1
+zinc: 1.42
+vitaminA: 3
+vitaminC: 2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 五月鲜桃
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 0.3
+zinc: 0.14
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 西瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 0.4
+zinc: 0.09
+vitaminA: 14
+vitaminC: 5.7
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 西瓜（京欣一号）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 0.5
+zinc: 0.1
+vitaminA: 7
+vitaminC: 7
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 西瓜（郑州三号）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.2
+zinc: 0.07
+vitaminA: 18
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 西梅
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 0.1
+zinc: 0.04
+vitaminA: 1
+vitaminC: 1.4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 香蕉
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 0.4
+zinc: 0.18
+vitaminA: 5
+vitaminC: 8
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 香蕉（红皮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 0.2
+zinc: 0.04
+vitaminA: 3
+vitaminC: 4.9
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 香梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 0.4
+zinc: 0.19
+vitaminA: 6
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 香玉苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 3
+iron: 0.3
+zinc: 0.03
+vitaminA: 5
+vitaminC: 6
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 小西瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 0.2
+zinc: 0.08
+vitaminA: 5
+vitaminC: 2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 小叶橘
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 72
+iron: 0.2
+zinc: 0.09
+vitaminA: 205
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 杏
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 0.6
+zinc: 0.2
+vitaminA: 38
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 杏干
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 147
+iron: 0.3
+zinc: 3.8
+vitaminA: 51
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 雪花梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 0.3
+zinc: 0.06
+vitaminA: 8
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 雪梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 0.8
+zinc: 0.25
+vitaminA: 0
+vitaminC: 1
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭广梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 18
+iron: 0.2
+zinc: 0.02
+vitaminA: 
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 鸭梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.9
+zinc: 0.1
+vitaminA: 1
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 杨梅
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 1
+zinc: 0.14
+vitaminA: 3
+vitaminC: 9
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 杨桃
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.4
+zinc: 0.39
+vitaminA: 2
+vitaminC: 7
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 椰子
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 1.8
+zinc: 0.92
+vitaminA: 
+vitaminC: 6
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 印度苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 2
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 樱桃
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 11
+iron: 0.4
+zinc: 0.23
+vitaminA: 18
+vitaminC: 10
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 樱桃（野，白刺）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 59
+iron: 11.4
+zinc: 0.31
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 柚
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.3
+zinc: 0.4
+vitaminA: 1
+vitaminC: 23
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 余柑子
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 0.2
+zinc: 0.1
+vitaminA: 4
+vitaminC: 62
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 早橘
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 21
+iron: 0.9
+zinc: 0.21
+vitaminA: 428
+vitaminC: 25
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 早酥梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 0.2
+zinc: 0.07
+vitaminA: 3
+vitaminC: 12
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 早桃（黄）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.4
+zinc: 0.1
+vitaminA: 5
+vitaminC: 12
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 枣
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 22
+iron: 1.2
+zinc: 1.52
+vitaminA: 20
+vitaminC: 243
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 枣（干，大）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 54
+iron: 2.1
+zinc: 0.45
+vitaminA: 
+vitaminC: 7
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 枣（金丝小枣）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 23
+iron: 1.5
+zinc: 0.23
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 长把梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 0.6
+zinc: 0.13
+vitaminA: 
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 中华猕猴桃
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 27
+iron: 1.2
+zinc: 0.57
+vitaminA: 11
+vitaminC: 62
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 祝光苹果
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 3
+iron: 0.3
+zinc: 
+vitaminA: 1
+vitaminC: 2
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 子瓜
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 10
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 紫葡萄
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 0.5
+zinc: 0.33
+vitaminA: 5
+vitaminC: 3
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 紫酥梨
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 1
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 9
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 菜籽油
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 3.7
+zinc: 0.54
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 茶油
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 1.1
+zinc: 0.34
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 大麻油
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 15
+iron: 3.1
+zinc: 0.43
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 豆油
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 2
+zinc: 1.09
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 橄榄油
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 0
+iron: 0.4
+zinc: 0
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红花油
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 0
+iron: 0
+zinc: 0
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 花生油
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 2.9
+zinc: 0.48
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 葵花子油
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 1
+zinc: 0.11
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 麦胚油
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 0
+iron: 0
+zinc: 0
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 棉籽油
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 17
+iron: 2
+zinc: 0.74
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 色拉油
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 18
+iron: 1.7
+zinc: 0.23
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 椰子油
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 0
+iron: 0
+zinc: 0
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 玉米油
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 1
+iron: 1.4
+zinc: 0.26
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芝麻油
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 2.2
+zinc: 0.17
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 蚕豆（带皮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 49
+iron: 2.9
+zinc: 4.76
+vitaminA: 4
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 蚕豆（烤）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 229
+iron: 5.3
+zinc: 3.04
+vitaminA: 9
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 蚕豆（去皮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 54
+iron: 2.5
+zinc: 3.32
+vitaminA: 25
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 糙米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 1.8
+zinc: 1.79
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 大黄米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 30
+iron: 5.7
+zinc: 3.05
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 大麦
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 66
+iron: 6.4
+zinc: 4.36
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 稻米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 1.1
+zinc: 1.54
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 肚里黄
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 3
+iron: 2.4
+zinc: 2.31
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 麸皮
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 206
+iron: 9.9
+zinc: 5.98
+vitaminA: 10
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 甘薯（白心）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 24
+iron: 0.8
+zinc: 0.22
+vitaminA: 18
+vitaminC: 24
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 甘薯（红心）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 18
+iron: 0.2
+zinc: 0.16
+vitaminA: 63
+vitaminC: 4
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 甘薯片
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 112
+iron: 3.7
+zinc: 0.35
+vitaminA: 13
+vitaminC: 9
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 高蛋白豆米粉（籼米）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 高粱米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 22
+iron: 6.3
+zinc: 1.64
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 高粱面面条
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 挂面
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 20
+iron: 2.3
+zinc: 0.72
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 挂面（标准粉）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 3.5
+zinc: 1.22
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 挂面（精制龙须面）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 26
+iron: 2.3
+zinc: 0.87
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 黑大麦
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 20
+iron: 6.5
+zinc: 2.33
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 黑米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 1.6
+zinc: 3.8
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红豆沙（去皮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 19
+iron: 1.1
+zinc: 0.6
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 红豆馅
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 16
+iron: 1.3
+zinc: 0.64
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 花豆（干，红）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 38
+iron: 0.3
+zinc: 1.27
+vitaminA: 36
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 花豆（干，紫）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 221
+iron: 5.9
+zinc: 3.4
+vitaminA: 23
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 花卷
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 19
+iron: 0.4
+zinc: 0
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 花卷（加牛奶）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 0.7
+zinc: 0.36
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 黄米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 2.07
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 粳米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.7
+zinc: 0.97
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 粳米（极品精米）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 3
+iron: 0.2
+zinc: 1.76
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 粳米（西域王米）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 5
+iron: 0.8
+zinc: 1.02
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 粳米饭（蒸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 2.2
+zinc: 1.36
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 粳米粥
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 0.1
+zinc: 0.2
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 粳糯米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 21
+iron: 1.9
+zinc: 1.77
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 空锅饼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 5.8
+zinc: 1.73
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 烙饼（标准粉）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 20
+iron: 2.4
+zinc: 0.94
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 藜麦
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 28
+iron: 2.8
+zinc: 1.8
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 龙须面（鸡蛋）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 1.5
+zinc: 0.83
+vitaminA: 42
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 龙须面（素）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 15
+iron: 2.2
+zinc: 1.19
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 绿豆饼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 18
+iron: 1
+zinc: 0.42
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 绿豆面
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 134
+iron: 8.1
+zinc: 2.68
+vitaminA: 8
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 马铃薯
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 0.4
+zinc: 0.3
+vitaminA: 1
+vitaminC: 14
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 马铃薯（烤）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 0.7
+zinc: 
+vitaminA: 0
+vitaminC: 15
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 马铃薯（蒸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 4
+iron: 0.7
+zinc: 
+vitaminA: 0
+vitaminC: 30
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 馒头
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 38
+iron: 1.8
+zinc: 0.71
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 馒头（标准粉）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 18
+iron: 1.9
+zinc: 1.01
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 馒头（富强粉）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 58
+iron: 0.4
+zinc: 0.21
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 糜子（带皮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 99
+iron: 5
+zinc: 2.07
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 糜子米（炒米）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 14.3
+zinc: 1.89
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 米饭（蒸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 1.3
+zinc: 0.92
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 面筋（肉馅）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 113
+iron: 4.9
+zinc: 1.42
+vitaminA: 67
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 面条
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 4.3
+zinc: 1.09
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 面条（标准粉，切面）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 2.6
+zinc: 1.07
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 面条（虾蓉面）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 17
+iron: 2
+zinc: 0
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 木薯
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 88
+iron: 2.5
+zinc: 
+vitaminA: 
+vitaminC: 35
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 糯米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 26
+iron: 1.4
+zinc: 1.54
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 荞麦
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 47
+iron: 6.2
+zinc: 3.62
+vitaminA: 2
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 荞麦（带皮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 154
+iron: 10.1
+zinc: 2.9
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 荞麦面
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 71
+iron: 7
+zinc: 1.94
+vitaminA: 2
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 青稞
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 113
+iron: 40.7
+zinc: 2.38
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 烧饼（加糖）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 51
+iron: 1.6
+zinc: 0.36
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 水面筋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 76
+iron: 4.2
+zinc: 1.76
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 通心面
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 2.6
+zinc: 1.55
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 晚籼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 9
+iron: 1.2
+zinc: 1.52
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 五谷香
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 2
+iron: 0.5
+zinc: 0.23
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 籼稻（红）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 5.5
+zinc: 3.29
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 籼米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 1.6
+zinc: 1.47
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 籼米饭（蒸）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 0.1
+zinc: 0.14
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 籼米粉（干，细）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 1.4
+zinc: 2.27
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 籼米粥
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 7
+iron: 0.1
+zinc: 0.12
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 籼糯米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 1.8
+zinc: 1.52
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 香米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 5.1
+zinc: 0.69
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 小豆粥
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 0.6
+zinc: 0.33
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 小麦
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 34
+iron: 5.1
+zinc: 2.33
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 小麦粉（富强粉，特一粉）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 27
+iron: 2.7
+zinc: 0.97
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 小麦粉（特二粉）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 30
+iron: 3
+zinc: 0.96
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 小麦粉（特制）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 23
+iron: 0
+zinc: 0.94
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 小米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 41
+iron: 5.1
+zinc: 1.87
+vitaminA: 8
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 小米（黄）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 1.6
+zinc: 2.81
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 小米面
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 40
+iron: 6.1
+zinc: 1.18
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 小米粥
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 1
+zinc: 0.41
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 燕麦
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 58
+iron: 2.9
+zinc: 1.75
+vitaminA: 0
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 薏米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 42
+iron: 3.6
+zinc: 1.68
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 薏米面
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 42
+iron: 7.4
+zinc: 1.39
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 优糯米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 8
+iron: 0.8
+zinc: 1.2
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 油饼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 46
+iron: 2.3
+zinc: 0.97
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 油面筋
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 29
+iron: 2.5
+zinc: 2.29
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 油条
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 6
+iron: 1
+zinc: 0.75
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 小麦麸质
+===
+type: food-profile
+food: 莜麦面
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 40
+iron: 3.8
+zinc: 2.18
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 玉米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 1.1
+zinc: 0.9
+vitaminA: 
+vitaminC: 16
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 玉米（白，干）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 10
+iron: 2.2
+zinc: 1.85
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 玉米（黄，干）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 14
+iron: 2.4
+zinc: 1.7
+vitaminA: 8
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 玉米粒（黄，干）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 8
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 玉米面（白）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 12
+iron: 1.3
+zinc: 1.22
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 玉米面（黄）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 22
+iron: 0.4
+zinc: 0.08
+vitaminA: 3
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 玉米面（强化豆粉）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 18
+iron: 3.4
+zinc: 1.28
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 玉米面面条
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 玉米糁（黄）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 49
+iron: 0.2
+zinc: 0.05
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芸豆（干，白）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 
+iron: 
+zinc: 
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芸豆（干，红）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 176
+iron: 5.4
+zinc: 2.07
+vitaminA: 15
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 芸豆（干，杂，带皮）
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 349
+iron: 8.7
+zinc: 2.22
+vitaminA: 
+vitaminC: 
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 早糯谷
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 19
+iron: 3
+zinc: 4.92
+vitaminA: 3
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 早籼
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 5.1
+zinc: 2.73
+vitaminA: 0
+vitaminC: 0
+sodium: 
+allergens: 
+===
+type: food-profile
+food: 紫红糯米
+source: 《中国食物成分表标准版(第6版)》每100克可食部
+calcium: 13
+iron: 3.9
+zinc: 2.16
+vitaminA: 
+vitaminC: 0
+sodium: 
+allergens: 

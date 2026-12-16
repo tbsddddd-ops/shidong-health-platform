@@ -1,0 +1,36 @@
+<view class="picker-mask" wx:if="{{visible}}" bindtap="close"></view>
+<view class="picker-sheet" wx:if="{{visible}}">
+  <text class="picker-title">从食物库挑选</text>
+  <text class="picker-desc">识图不可用时在这里补录，写入「{{mealType}}」的营养值与手工录入一致。</text>
+
+  <view class="picker-field">
+    <text class="picker-label">搜索食物</text>
+    <view class="picker-search">
+      <view class="picker-search-icon" aria-hidden="true"></view>
+      <input class="picker-search-input" value="{{keyword}}" bindinput="onKeyword" placeholder="米饭、鸡蛋…" confirm-type="search" bindconfirm="search" cursor-spacing="18" />
+      <button class="picker-search-submit" bindtap="search" hover-class="surface-pressed">搜索</button>
+    </view>
+  </view>
+
+  <scroll-view class="picker-list" scroll-y>
+    <view class="picker-loading" wx:if="{{searching}}">正在搜索…</view>
+    <view class="picker-empty" wx:elif="{{!foods.length}}">没有匹配的食物，换个关键词试试。</view>
+    <view class="picker-row {{selected.id === item.id ? 'picker-row-active' : ''}}" wx:for="{{foods}}" wx:key="id" data-id="{{item.id}}" bindtap="pick">
+      <view class="picker-row-main">
+        <text class="picker-name">{{item.name}}</text>
+        <text class="picker-meta">{{item.category}} · {{item.energyText}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="picker-field">
+    <text class="picker-label">食用量（克/毫升）</text>
+    <input class="picker-input" type="digit" value="{{grams}}" bindinput="onGrams" placeholder="例如 150" />
+  </view>
+  <text class="picker-selected" wx:if="{{selected}}">已选择：{{selected.name}}，写入 {{mealType}}</text>
+
+  <view class="picker-actions">
+    <button class="picker-btn" bindtap="close">取消</button>
+    <button class="picker-btn picker-btn-dark" loading="{{saving}}" disabled="{{saving}}" bindtap="save">写入记录</button>
+  </view>
+</view>

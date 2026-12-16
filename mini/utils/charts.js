@@ -1,14 +1,15 @@
 import * as echarts from '../ec-canvas/echarts'
 
-// C 方案专业运动实验室：深色图表、荧光绿主序列、电光蓝/暖橙辅助序列。
-const MUTED = '#8C9B95'
-const LINE = '#26343A'
-const AXIS = '#34454A'
-const INK = '#F3F7F4'
-const ACCENT = '#C7F464'
-const ACCENT_BRIGHT = '#DDFD8B'
-const ACCENT_LIGHT = '#4EA5FF'
-const ACCENT_WARM = '#FFB466'
+// V3 食动 Plog：暖奶油底 + 珊瑚橙主序列 + 紫/琥珀辅助序列。
+const MUTED = '#8C7164'
+const LINE = '#F7E8DC'
+const AXIS = '#EBD9CC'
+const INK = '#33221B'
+const ACCENT = '#FF6B4A'
+const ACCENT_BRIGHT = '#FF9A75'
+const ACCENT_LIGHT = '#7C6CF0'
+const ACCENT_WARM = '#F5A623'
+const ACCENT_GREEN = '#22B573'
 
 // 柱状系列走辅色竖向渐变，深浅同一色相，避免出现第二种颜色。
 function barGradient() {
@@ -23,7 +24,7 @@ const BAR_STYLE = { color: barGradient() }
 const DASH = { type: 'dashed', width: 2 }
 
 function tooltip(trigger) {
-  return { trigger, backgroundColor: '#182328', borderColor: '#26343A', borderWidth: 1, textStyle: { color: '#F3F7F4' } }
+  return { trigger, backgroundColor: '#FFFFFF', borderColor: '#F5E5D9', borderWidth: 1, textStyle: { color: '#33221B' } }
 }
 
 function baseAxis(data) {
@@ -44,10 +45,21 @@ function splitGrid() {
   return { lineStyle: { color: LINE } }
 }
 
+// 多系列图统一把图例放在顶部居中，纵轴不再写刻度名称，避免图例与单位在右上角互相压字。
+function topLegend() {
+  return { top: 0, left: 'center', itemWidth: 10, itemHeight: 8, itemGap: 12, textStyle: axisLabel() }
+}
+
+// 接口趋势数据按日期升序重排，保证横轴时间从左到右递进。
+function ascending(rows) {
+  return (rows || []).slice().sort((a, b) => String((a && a.date) || '').localeCompare(String((b && b.date) || '')))
+}
+
 export const chartOptions = {
   calorieTrend(rows) {
-    const dates = rows.map(item => String(item.date || '').slice(5))
-    const values = rows.map(item => Number(item.calories || 0))
+    const list = ascending(rows)
+    const dates = list.map(item => String(item.date || '').slice(5))
+    const values = list.map(item => Number(item.calories || 0))
     const target = values.length ? Math.round(values.reduce((a, b) => a + b, 0) / values.length) : 0
     return {
       color: [ACCENT, MUTED],
@@ -63,14 +75,14 @@ export const chartOptions = {
   },
   macroPie(latest) {
     return {
-      color: [ACCENT, ACCENT_LIGHT, ACCENT_WARM],
+      color: ['#7C6CF0', '#F06292', '#F5A623'],
       tooltip: Object.assign(tooltip('item'), { formatter: '{b}: {c} 克' }),
       legend: { bottom: 0, icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: axisLabel() },
       series: [{
         type: 'pie',
         radius: ['45%', '68%'],
         center: ['50%', '44%'],
-        itemStyle: { borderColor: '#0B1012', borderWidth: 2 },
+        itemStyle: { borderColor: '#FFFFFF', borderWidth: 3 },
         label: { formatter: '{b}\n{c}g', color: INK, fontSize: 10 },
         data: [
           { name: '蛋白质', value: Number((latest || {}).protein || 0) },
@@ -81,38 +93,39 @@ export const chartOptions = {
     }
   },
   trainingLoad(rows) {
-    const dates = rows.map(item => String(item.date || '').slice(5))
+    const list = ascending(rows)
+    const dates = list.map(item => String(item.date || '').slice(5))
     return {
       color: [ACCENT, ACCENT_LIGHT],
       tooltip: tooltip('axis'),
-      legend: { top: 0, right: 8, itemWidth: 10, itemHeight: 8, textStyle: axisLabel() },
-      grid: { left: 38, right: 40, top: 36, bottom: 26 },
+      legend: topLegend(),
+      grid: { left: 38, right: 38, top: 34, bottom: 26 },
       xAxis: baseAxis(dates),
       yAxis: [
-        { type: 'value', name: '负荷', nameTextStyle: axisLabel(), splitLine: splitGrid(), axisLabel: axisLabel() },
-        { type: 'value', name: '评分', min: 0, max: 100, nameTextStyle: axisLabel(), splitLine: { show: false }, axisLabel: axisLabel() }
+        { type: 'value', splitLine: splitGrid(), axisLabel: axisLabel() },
+        { type: 'value', min: 0, max: 100, splitLine: { show: false }, axisLabel: axisLabel() }
       ],
       series: [
-        { name: '训练负荷', type: 'bar', data: rows.map(item => Number(item.trainingLoad || 0)), barMaxWidth: 14, itemStyle: Object.assign({ borderRadius: [5, 5, 2, 2] }, BAR_STYLE) },
-        { name: '恢复评分', type: 'line', yAxisIndex: 1, smooth: true, symbolSize: 5, lineStyle: DASH, data: rows.map(item => Number(item.recoveryScore || 0)) }
+        { name: '训练负荷', type: 'bar', data: list.map(item => Number(item.trainingLoad || 0)), barMaxWidth: 14, itemStyle: Object.assign({ borderRadius: [5, 5, 2, 2] }, BAR_STYLE) },
+        { name: '恢复评分', type: 'line', yAxisIndex: 1, smooth: true, symbolSize: 5, lineStyle: DASH, data: list.map(item => Number(item.recoveryScore || 0)) }
       ]
     }
   },
   bodyTrend(rows) {
-    const list = (rows || []).filter(item => item && item.date)
+    const list = ascending((rows || []).filter(item => item && item.date))
     const fatValues = list.map(item => Number(item.bodyFat || 0))
     // 体脂率是选填项：整段没有有效数据时不渲染该系列与右侧坐标轴。
     const hasBodyFat = fatValues.some(value => value > 0)
     const axes = [
-      { type: 'value', name: '千克', scale: true, nameTextStyle: axisLabel(), splitLine: splitGrid(), axisLabel: axisLabel() }
+      { type: 'value', scale: true, splitLine: splitGrid(), axisLabel: axisLabel() }
     ]
     const series = [
-      { name: '体重', type: 'line', smooth: true, symbolSize: 5, data: list.map(item => Number(item.weight || 0)) }
+      { name: '体重 (kg)', type: 'line', smooth: true, symbolSize: 5, data: list.map(item => Number(item.weight || 0)) }
     ]
     if (hasBodyFat) {
-      axes.push({ type: 'value', name: '%', scale: true, nameTextStyle: axisLabel(), splitLine: { show: false }, axisLabel: axisLabel() })
+      axes.push({ type: 'value', scale: true, splitLine: { show: false }, axisLabel: axisLabel() })
       series.push({
-        name: '体脂率',
+        name: '体脂率 (%)',
         type: 'line',
         yAxisIndex: 1,
         smooth: true,
@@ -124,8 +137,8 @@ export const chartOptions = {
     return {
       color: [ACCENT, ACCENT_LIGHT],
       tooltip: tooltip('axis'),
-      legend: { top: 0, right: 8, itemWidth: 10, itemHeight: 8, textStyle: axisLabel() },
-      grid: { left: 38, right: hasBodyFat ? 40 : 14, top: 36, bottom: 26 },
+      legend: topLegend(),
+      grid: { left: 38, right: hasBodyFat ? 38 : 14, top: 34, bottom: 26 },
       xAxis: baseAxis(list.map(item => String(item.date).slice(5))),
       yAxis: axes,
       series
@@ -137,36 +150,37 @@ export const chartOptions = {
     return {
       color: [ACCENT, ACCENT_LIGHT, ACCENT_WARM],
       tooltip: tooltip('axis'),
-      legend: { top: 0, right: 8, itemWidth: 10, itemHeight: 8, textStyle: axisLabel() },
-      grid: { left: 38, right: 14, top: 36, bottom: 26 },
+      legend: topLegend(),
+      grid: { left: 38, right: 46, top: 34, bottom: 26 },
       xAxis: baseAxis(dates.map(value => String(value).slice(5))),
       yAxis: [
-        { type: 'value', name: '睡眠/疲劳', nameTextStyle: axisLabel(), splitLine: splitGrid(), axisLabel: axisLabel() },
-        { type: 'value', name: '千卡', splitLine: { show: false }, nameTextStyle: axisLabel(), axisLabel: axisLabel() }
+        { type: 'value', splitLine: splitGrid(), axisLabel: axisLabel() },
+        { type: 'value', splitLine: { show: false }, axisLabel: axisLabel() }
       ],
       series: [
         { name: '睡眠时长', type: 'line', smooth: true, symbolSize: 5, data: source.sleepHours || [] },
         { name: '疲劳评分', type: 'line', smooth: true, symbolSize: 5, lineStyle: DASH, data: source.fatigueScore || [] },
-        { name: '营养摄入', type: 'bar', yAxisIndex: 1, barMaxWidth: 12, itemStyle: { color: ACCENT_LIGHT, borderRadius: [4, 4, 2, 2] }, data: source.nutritionCalories || [] }
+        { name: '营养 (千卡)', type: 'bar', yAxisIndex: 1, barMaxWidth: 12, itemStyle: { color: ACCENT_GREEN, borderRadius: [4, 4, 2, 2] }, data: source.nutritionCalories || [] }
       ]
     }
   },
   fitnessSummary(rows) {
-    const dates = rows.map(item => String(item.date || '').slice(5))
+    const list = ascending(rows)
+    const dates = list.map(item => String(item.date || '').slice(5))
     return {
       color: [ACCENT, ACCENT_LIGHT, ACCENT_WARM],
       tooltip: tooltip('axis'),
-      legend: { top: 0, right: 8, itemWidth: 10, itemHeight: 8, textStyle: axisLabel() },
-      grid: { left: 38, right: 40, top: 36, bottom: 26 },
+      legend: topLegend(),
+      grid: { left: 38, right: 42, top: 34, bottom: 26 },
       xAxis: baseAxis(dates),
       yAxis: [
-        { type: 'value', name: '千卡', nameTextStyle: axisLabel(), splitLine: splitGrid(), axisLabel: axisLabel() },
-        { type: 'value', name: '负荷/评分', splitLine: { show: false }, nameTextStyle: axisLabel(), axisLabel: axisLabel() }
+        { type: 'value', splitLine: splitGrid(), axisLabel: axisLabel() },
+        { type: 'value', splitLine: { show: false }, axisLabel: axisLabel() }
       ],
       series: [
-        { name: '运动消耗', type: 'bar', barMaxWidth: 16, itemStyle: Object.assign({ borderRadius: [5, 5, 2, 2] }, BAR_STYLE), data: rows.map(item => Number(item.caloriesBurned || 0)) },
-        { name: '训练负荷', type: 'line', yAxisIndex: 1, smooth: true, symbolSize: 5, lineStyle: DASH, data: rows.map(item => Number(item.trainingLoad || 0)) },
-        { name: '恢复评分', type: 'line', yAxisIndex: 1, smooth: true, symbolSize: 5, data: rows.map(item => Number(item.recoveryScore || 0)) }
+        { name: '消耗 (千卡)', type: 'bar', barMaxWidth: 16, itemStyle: Object.assign({ borderRadius: [5, 5, 2, 2] }, BAR_STYLE), data: list.map(item => Number(item.caloriesBurned || 0)) },
+        { name: '训练负荷', type: 'line', yAxisIndex: 1, smooth: true, symbolSize: 5, lineStyle: DASH, data: list.map(item => Number(item.trainingLoad || 0)) },
+        { name: '恢复评分', type: 'line', yAxisIndex: 1, smooth: true, symbolSize: 5, data: list.map(item => Number(item.recoveryScore || 0)) }
       ]
     }
   }

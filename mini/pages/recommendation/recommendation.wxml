@@ -1,9 +1,9 @@
 <view class="chat-page">
   <view class="chat-header">
-    <view class="chat-avatar">食</view>
+    <image class="chat-avatar chat-avatar-mascot" src="/images/theme/ai-mascot.jpg" mode="aspectFill"></image>
     <view class="chat-identity">
-      <text class="chat-name">营养顾问</text>
-      <view class="chat-status-row"><view class="status-dot"></view><text class="chat-status">根据档案与膳食知识整理建议</text></view>
+      <text class="chat-name">食动 AI 营养师</text>
+      <view class="chat-status-row"><view class="status-dot"></view><text class="chat-status">AI 助手 · 根据档案与膳食知识整理建议</text></view>
     </view>
   </view>
 
@@ -23,7 +23,7 @@
     <view class="time-divider"><text class="time-text">{{sessionTime}}</text></view>
 
     <view class="row {{item.role}}" wx:for="{{chatMessages}}" wx:key="id" id="msg-{{item.id}}">
-      <view class="avatar" wx:if="{{item.role === 'assistant'}}">食</view>
+      <image class="avatar avatar-mascot" wx:if="{{item.role === 'assistant'}}" src="/images/theme/ai-mascot.jpg" mode="aspectFill"></image>
       <view class="bubble">
         <image class="bubble-photo" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" />
         <view class="bubble-text" wx:if="{{item.textBlocks.length}}">
@@ -75,7 +75,7 @@
     </view>
 
     <view class="row assistant" wx:if="{{chatLoading}}">
-      <view class="avatar">食</view>
+      <image class="avatar avatar-mascot" src="/images/theme/ai-mascot.jpg" mode="aspectFill"></image>
       <view class="bubble"><view class="typing"><text></text><text></text><text></text></view></view>
     </view>
     <view id="msg-end"></view>

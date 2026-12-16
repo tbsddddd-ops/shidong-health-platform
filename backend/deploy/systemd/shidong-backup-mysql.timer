@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Shidong MySQL backup
+
+[Timer]
+OnCalendar=*-*-* 03:20:00
+RandomizedDelaySec=300
+Persistent=true
+Unit=shidong-backup-mysql.service
+
+[Install]
+WantedBy=timers.target

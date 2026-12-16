@@ -10,17 +10,17 @@
     "pages/camera/camera"
   ],
   "window": {
-    "navigationBarTextStyle": "white",
+    "navigationBarTextStyle": "black",
     "navigationBarTitleText": "食动",
-    "navigationBarBackgroundColor": "#0B1012",
-    "backgroundColor": "#0B1012",
-    "backgroundTextStyle": "light"
+    "navigationBarBackgroundColor": "#FFF7F1",
+    "backgroundColor": "#FFF7F1",
+    "backgroundTextStyle": "dark"
   },
   "tabBar": {
-    "color": "#7E8C86",
-    "selectedColor": "#C7F464",
-    "backgroundColor": "#0B1012",
-    "borderStyle": "black",
+    "color": "#B39C90",
+    "selectedColor": "#FF6B4A",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
     "list": [
       {
         "pagePath": "pages/dashboard/dashboard",

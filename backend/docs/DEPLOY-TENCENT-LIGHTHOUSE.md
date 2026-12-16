@@ -46,13 +46,9 @@ Nginx 只公开小程序所需的 `/api/`；`/api/user/admin/` 与 `/` 返回 40
 
 ## 4. 数据备份
 
-将 `deploy/scripts/backup-mysql.sh` 安装到 `/usr/local/sbin/shidong-backup-mysql`，凭据只写入权限 600 的 `~/.my.cnf`。每天凌晨执行：
+将 `deploy/scripts/backup-mysql.sh` 安装到 `/usr/local/sbin/shidong-backup-mysql`，并安装 `deploy/systemd/shidong-backup-mysql.service` 与 `.timer` 后执行 `systemctl enable --now shidong-backup-mysql.timer`。定时器每天 03:20 运行（带最多 5 分钟随机延迟），以 root 本机认证连接 MySQL，保留 7 天压缩备份并执行 `gzip -t` 和原子落盘。COS 上传由 `/etc/shidong/backup.env` 的 `BACKUP_UPLOAD_ENABLED` 控制；切换服务器时只应让一个生产节点启用上传。
 
-```cron
-20 3 * * * /usr/local/sbin/shidong-backup-mysql >>/var/log/shidong-backup.log 2>&1
-```
-
-脚本保留 7 天本地压缩备份并执行 `gzip -t`；安装 COS CLI 后把新备份同步到私有桶，并在 COS 设置 30 天生命周期规则。每季度至少做一次恢复演练。
+健康检查使用 `deploy/scripts/healthcheck.py`、`shidong-healthcheck.service` 和 `.timer`，每 5 分钟检查后端、Nginx、MySQL、根分区、可用内存、TLS 证书和最近一次完整备份是否超过 26 小时；异常与恢复时发送邮件。安装后应执行一次真实恢复演练并验证告警和恢复邮件。
 
 ## 5. 上线顺序与开关
 

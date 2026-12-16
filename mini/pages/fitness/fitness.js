@@ -46,6 +46,7 @@ function recordRowsOf(records) {
 }
 
 Page({
+  goRecommendation() { wx.navigateTo({ url: '/pages/recommendation/recommendation' }) },
   data: {
     weekdays: WEEKDAYS,
     intensityTexts: INTENSITY_TEXTS,
@@ -78,7 +79,8 @@ Page({
     customTag: '',
     hasSummary: false,
     chartsVisible: false,
-    ecLoad: { lazyLoad: true }
+    ecLoad: { lazyLoad: true },
+    fabCompact: false
   },
   onShow() {
     if (!getApp().ensureSession()) return
@@ -87,8 +89,19 @@ Page({
   },
   onHide() {
     this.__isVisible = false
+    if (this.__fabTimer) clearTimeout(this.__fabTimer)
+    this.__fabTimer = null
+    if (this.data.fabCompact) this.setData({ fabCompact: false })
     disposeCharts(this)
     this.setData({ chartsVisible: false })
+  },
+  // 滚动时把 AI 悬浮球缩成小尺寸，避免挡住打卡记录右侧的热量；停下后恢复。
+  onPageScroll(event) {
+    const compact = Number((event && event.scrollTop) || 0) > 16
+    if (compact !== this.data.fabCompact) this.setData({ fabCompact: compact })
+    if (this.__fabTimer) clearTimeout(this.__fabTimer)
+    this.__fabTimer = null
+    if (compact) this.__fabTimer = setTimeout(() => { if (this.data.fabCompact) this.setData({ fabCompact: false }) }, 700)
   },
   onPullDownRefresh() {
     this.load().then(() => wx.stopPullDownRefresh())

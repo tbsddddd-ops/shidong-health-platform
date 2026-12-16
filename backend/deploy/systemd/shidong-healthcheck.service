@@ -1,0 +1,16 @@
+[Unit]
+Description=Check Shidong services and send alert email
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+ExecStart=/usr/bin/python3 /usr/local/sbin/shidong-healthcheck
+StateDirectory=shidong-monitor
+StateDirectoryMode=0700
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+NoNewPrivileges=true

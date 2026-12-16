@@ -57,8 +57,8 @@
       <input class="field-input" type="digit" value="{{form.weight}}" data-key="weight" bindinput="onInput" placeholder="例如 70" />
     </view>
     <view class="field-block profile-row">
-      <text class="field-label">体脂率（%）· 选填</text>
-      <input class="field-input" type="digit" value="{{form.bodyFat}}" data-key="bodyFat" bindinput="onInput" placeholder="不清楚可留空，不填不影响推荐" />
+      <text class="field-label">体脂率（%）</text>
+      <input class="field-input" type="digit" value="{{form.bodyFat}}" data-key="bodyFat" bindinput="onInput" placeholder="选填，不清楚可留空" />
     </view>
     <view class="field-block">
       <text class="field-label">活动水平</text>

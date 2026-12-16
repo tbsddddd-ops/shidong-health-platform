@@ -1,9 +1,9 @@
 .fitness-page { display: flex; flex-direction: column; }
 .fitness-page > .loading-mask { order: 0; }
 .fitness-page > .page-head { order: 1; }
-.fitness-weekly { order: 2; border-color: #e8f1ff; background: linear-gradient(145deg, #fff 0%, #fff 78%, #f3f8ff 100%); }
+.fitness-weekly { order: 2; border-color: #FFF0EA; background: linear-gradient(145deg, #fff 0%, #fff 78%, #FFF9F4 100%); }
 .fitness-primary { order: 3; width: 100%; margin: -4rpx 0 22rpx; }
-.fitness-suggestion { order: 4; border-color: #dcecff; background: linear-gradient(145deg, #fff 0%, #fff 76%, #f3f8ff 100%); }
+.fitness-suggestion { order: 4; border-color: #FFE6DC; background: linear-gradient(145deg, #fff 0%, #fff 76%, #FFF9F4 100%); }
 .fitness-plan { order: 5; }
 .fitness-trend { order: 6; }
 .fitness-history { order: 7; }
@@ -31,6 +31,18 @@
 .suggestion-label { display: block; margin-top: 4rpx; color: var(--muted); font-size: 24rpx; }
 
 /* C · 专业运动实验室 */
-.fitness-weekly { border-color: #26343A; background: linear-gradient(145deg, #11191D 0%, #11191D 76%, #182328 100%); }
-.fitness-suggestion { border-color: #26343A; background: linear-gradient(145deg, #11191D 0%, #11191D 76%, #182328 100%); }
+.fitness-weekly { border-color: #F5E5D9; background: linear-gradient(145deg, #FFFFFF 0%, #FFFFFF 76%, #FDF1E9 100%); }
+.fitness-suggestion { border-color: #F5E5D9; background: linear-gradient(145deg, #FFFFFF 0%, #FFFFFF 76%, #FDF1E9 100%); }
 .plan-actions .btn:first-child { color: var(--text); background: var(--surface-soft); }
+
+/* V3：给 AI 悬浮球留出底部空间 */
+.fitness-page { padding-bottom: calc(200rpx + env(safe-area-inset-bottom)); }
+/* V3：运动活力卡（复用主题实拍图） */
+.fitness-hero, .sport-hero { order: 2; margin-bottom: 22rpx; }
+.sport-hero { position: relative; height: 300rpx; overflow: hidden; border-radius: 44rpx; background: #FF6B4A; box-shadow: 0 22rpx 44rpx rgba(240,98,146,.26); }
+.sport-hero-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; }
+.sport-hero-shade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 1; background: linear-gradient(100deg, rgba(232,80,46,.95) 0%, rgba(240,98,146,.74) 48%, rgba(240,98,146,.14) 100%); }
+.sport-hero-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; padding: 34rpx 30rpx; }
+.sport-kicker { color: rgba(255,255,255,.88); font-size: 20rpx; font-weight: 800; letter-spacing: 4rpx; }
+.sport-title { margin-top: 12rpx; color: #FFFFFF; font-size: 40rpx; line-height: 1.22; font-weight: 900; letter-spacing: -.4rpx; }
+.sport-sub { margin-top: 12rpx; padding: 8rpx 18rpx; border-radius: 999rpx; color: #FFFFFF; background: rgba(51,34,27,.22); font-size: 22rpx; font-weight: 600; }

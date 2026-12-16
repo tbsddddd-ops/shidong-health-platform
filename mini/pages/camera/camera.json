@@ -1,5 +1,6 @@
 {
   "navigationStyle": "custom",
+  "navigationBarTextStyle": "white",
   "navigationBarTitleText": "拍照识别",
   "disableScroll": true,
   "usingComponents": {}

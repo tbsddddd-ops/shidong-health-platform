@@ -6,6 +6,16 @@
     <text class="page-desc">安排训练计划，记录运动与身体恢复情况。</text>
   </view>
 
+  <view class="sport-hero">
+    <image class="sport-hero-img" src="/images/theme/fitness-hero.jpg" mode="aspectFill" />
+    <view class="sport-hero-shade"></view>
+    <view class="sport-hero-copy">
+      <text class="sport-kicker">WORKOUT · 本周活力</text>
+      <text class="sport-title">练得清楚，恢复有数</text>
+      <text class="sport-sub">本周已打卡 {{records.length}} 次 · 最新恢复评分 {{latestRecovery}}</text>
+    </view>
+  </view>
+
   <view class="fitness-primary">
     <button class="btn btn-primary btn-block" hover-class="btn-pressed" bindtap="openRecord">记录一次训练</button>
     <text class="fitness-hint">消耗与恢复评分会根据运动和身体反馈自动汇总。</text>
@@ -110,6 +120,11 @@
       </view>
     </view>
   </view>
+</view>
+
+<view class="ai-fab {{fabCompact ? 'is-compact' : ''}}" bindtap="goRecommendation" hover-class="surface-pressed" aria-role="button" aria-label="打开食动 AI 助手">
+  <image class="ai-fab-ring" src="/images/theme/ai-mascot.jpg" mode="aspectFill" />
+  <text class="ai-fab-ai">AI</text>
 </view>
 
 <view class="mask" wx:if="{{planDialog}}" bindtap="closePlanDialog"></view>
@@ -230,7 +245,7 @@
   </view>
   <view class="field">
     <text class="field-label">主动恢复日</text>
-    <switch checked="{{recordForm.recoveryDay}}" bindchange="onRecoveryDayChange" color="#000000" />
+    <switch checked="{{recordForm.recoveryDay}}" bindchange="onRecoveryDayChange" color="#FF6B4A" />
   </view>
   <view class="field-block">
     <text class="field-label">备注（选填）</text>

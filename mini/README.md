@@ -9,16 +9,18 @@ PC 端现在提供管理员登录、用户账号管理和社区内容审核；�
 - 原生微信小程序：WXML / WXSS / JavaScript，无框架、无 TypeScript
 - 不使用第三方 UI 组件库，不引入 npm 依赖，不做分包
 - 不使用微信云开发，全部请求经 `wx.request` 直连自建后端
-- 图表使用 `echarts-for-weixin` 的 `ec-canvas`（`ec-canvas/` 目录为官方文件原样入库）
+- 图表使用 `echarts-for-weixin` 的 `ec-canvas`（基于官方代码；`ec-canvas/wx-canvas.js` 补充 `removeEventListener` 空实现，避免 ECharts 5 `dispose` 报错）
 - AppID：`wxba5db1eee0702c7e`
 
 ## 视觉与交互
 
-- 采用 **C · 专业运动实验室**深色方案：页面 `#0B1012`、卡片 `#11191D`、次级面 `#182328`，主文字 `#F3F7F4`，荧光绿 `#C7F464` 作为唯一高亮主操作色，电光蓝 `#4EA5FF` 与暖橙 `#FFB466` 用于图表辅助系列。
-- 设计令牌集中在 `app.wxss` 的 `page { --... }` 中，各页通过 `var()` 复用；摄影主卡用于首页 AI 与登录首屏，避免明显可识别人脸。
-- 页面标题 50–54rpx/700、卡片标题 31rpx/650、正文 26rpx，核心触控热区不小于 88rpx；保留原生导航栏与安全区适配，摄像头页面独立全屏取景。
-- tabBar 目的地为总览、饮食、运动、社区、我的；AI 助手由首页摄影主卡和右下角悬浮入口进入，登录与相机均不在 tabBar。
-- ECharts 沿用原有实例生命周期，坐标与网格使用深色中性阶，主系列荧光绿，辅助系列电光蓝/暖橙，tooltip 使用深色面板。
+- 采用 **V3 · 食动 Plog（Foodie Social）** 暖色方案：页面奶油底 `#FFF7F1`、白色卡片 `#FFFFFF`、浅桃次级面 `#FDF1E9`、正文 `#33221B`、次文字 `#8C7164`、分隔线 `#F5E5D9`，珊瑚橙 `#FF6B4A`（深压 `#E8502E`）为主操作色，紫 `#7C6CF0`、绿 `#22B573`、琥珀 `#F5A623` 作辅助色；整体取自 `main/deliverables/ui-redesign-20261216/v3-foodie-plog.html` 定稿原型。
+- 首页为 Plog 杂志结构：日期 + 头像首字问候 → 食物摄影 Hero（真实周期指标贴纸 + 拍照 CTA）→ 三枚数据胶囊 → Bento 快捷区（左侧真实食物照片大卡「拍照记录」，右侧粉「AI 配餐」/ 紫「训练」/ 橙「发 Plog」三张小卡）→ 身体状态卡 → 趋势图表卡；数据口径不变，全部来自 `GET /api/user/dashboard?days=` 与恢复接口。
+- 设计令牌集中在 `app.wxss` 的 `page { --... }` 中，各页通过 `var()` 复用；主图素材在 `images/theme/`（`plog-hero.jpg` 同时用于首页 Hero 与登录首屏、`plog-bento.jpg`、`ai-mascot.jpg`、`fitness-hero.jpg`），Bento 图标在 `images/icons/`（Phosphor Fill，MIT，透明 PNG）。
+- AI 助手识别：饭团吉祥物头像用于 AI 对话页（`recommendation` 顶栏与助手气泡头像），饭团 + 深色「AI」角标的悬浮球出现在首页、饮食、运动、社区右下角，点击进入 `recommendation`；首页悬浮球在首屏隐藏、下滑后淡入，其余三页滚动时缩成小尺寸、停下后恢复，避免压住 Bento 快捷卡与列表右侧数据。
+- 页面标题 48–54rpx/800、卡片标题 32rpx/800、正文 26–28rpx，卡片圆角 32–46rpx；核心触控热区不小于 88rpx；保留原生导航栏（`#FFF7F1` 黑字，五个 tab 页不重复显示导航标题，由页面内大标题承担）与安全区适配，摄像头页面独立全屏深色取景、强调色改珊瑚橙。
+- 原生 tabBar：白底、常态 `#B39C90`、选中 `#FF6B4A`，图标换成 Phosphor Fill 实心图标（`chart-bar / bowl-food / barbell / users-three / user`）渲染的 81×81 PNG；目的地为总览、饮食、运动、社区、我的，登录与相机不在 tabBar。
+- ECharts 改用暖色主题：白底 tooltip、浅桃网格与坐标轴、珊瑚橙主序列（柱状走 `#FF9A75 → #FF6B4A` 竖向渐变）、紫色 `#7C6CF0` 与琥珀 `#F5A623` 辅助序列，营养素环形图用紫/粉/琥珀三色；多系列图图例统一置于顶部居中、纵轴不再写刻度名称（单位并入系列名），趋势数据按日期升序绘制；`fitness-hero.jpg` 用于运动页摄影主卡，避免明显可识别人脸。
 
 ## 目录结构
 
@@ -35,18 +37,20 @@ mini/
 │   ├── format.js                  formatNumber / formatDateTime / parseJsonList 等
 │   ├── dict.js                    餐次、星期、强度文案、情绪标签、活动水平、健身目标枚举
 │   └── charts.js                  ECharts 图表配置与 renderChart（ec-canvas 生命周期复用）
-├── images/tabbar/                 C 方案 10 个 81×81 PNG：总览 / 饮食 / 运动 / 社区 / 我的各含常态与选中态
+├── images/tabbar/                 V3 10 个 81×81 PNG：总览 / 饮食 / 运动 / 社区 / 我的各含常态（暖灰）与选中态（珊瑚橙）
+├── images/icons/                  Bento 宫格面性图标 4 个（相机 / 星光 / 哑铃 / 铅笔，Phosphor Fill，MIT）
+├── images/theme/                  首页摄影主图、Bento 拍照卡食物图、AI 饭团吉祥物与运动主题图
 ├── ec-canvas/                     echarts-for-weixin 官方文件（约 994 KB，主包主要体积来源）
 ├── components/food-picker/        识图降级时使用的「从食物库挑选」浮层
 ├── scripts/
 │   ├── validate.ps1               静态校验
 │   ├── test.ps1                   Node 原生逻辑测试
-│   ├── gen-c-tabbar-icons.py      C 方案 tabBar 图标生成脚本
+│   ├── gen-c-tabbar-icons.py     旧 C 方案 tabBar 图标生成脚本（历史）
 │   └── gen-tabbar-icons.py        旧主题图标脚本，仅保留历史兼容
 ├── tests/                          format / dict / chat-format 纯逻辑测试（无 npm 依赖）
 └── pages/
     ├── login/                     用户名 + 密码登录与注册
-    ├── dashboard/                 总览：摄影 AI 主卡、悬浮入口、身体指标、7/14/30 天趋势、恢复反馈与平台期
+    ├── dashboard/                 总览：V3 Plog 首页（问候头、食物摄影 Hero、数据胶囊、Bento 快捷区、身体状态、7/14/30 天趋势、恢复反馈、平台期、AI 悬浮球）
     ├── diet/                      饮食：日期切换、目标对比、按餐次分组、增删改、克隆、套餐模板、报告
     ├── fitness/                   运动：本周恢复、按星期计划、运动打卡、负荷与恢复趋势图
     ├── recommendation/            AI 助手：满高对话流，菜品直接渲染在助手气泡内
@@ -108,7 +112,9 @@ mini/
 - 静态校验：执行 `powershell -File scripts\validate.ps1`，覆盖根配置 JSON、页面文件完整性、tabBar 一致性与图标文件存在性、自定义组件路径、JS 语法、相对 import 解析、WXML 标签与大括号配平、WXSS 括号配平、WXML 表达式不含函数调用、`wx:key` 不使用下标，以及 WXML 绑定处理函数是否存在。
 - 逻辑测试：执行 `powershell -File scripts\test.ps1`，使用 Node 内置测试运行器覆盖格式化、体脂显示、JSON 容错、百分比边界、日期显示、枚举、强度文案和助手回复分段，共 11 项，不引入 npm 依赖。
 - 人工验收清单见 `..\main\docs\TESTING.md` 第 5.2 节。
-- 2026-12-15 已完成 C 方案微信开发者工具模拟器验收，覆盖登录、总览、饮食、运动、社区、AI 助手、我的、拍照、食物选择面板与相机帮助浮层；截图见 `..\main\work\device-preview-20261214\c-theme\`，验收结论见 `..\main\docs\TESTING.md` 第 5.7 节。
+- 2026-12-16 已完成 V3「食动 Plog」微信开发者工具模拟器动态验收（iPhone 15 Pro Max、基础库 3.17.3）：8 个页面、登录/注册/找回态、5 个 tab 页、AI 助手、相机页、社区有帖/503 失败态、ECharts 5 图与 FAB 两态均通过。最终截图与图表导出见 `..\main\work\v3-ui-acceptance-20261216\`。
+- 本轮代码审查修复：原生 `button` 默认 184px 宽度导致饮食「编辑/克隆/删除」溢出与个人页自定义添加按钮过宽；注册/找回态表单与登录 Hero 重叠；`ec-canvas` 缺少 `removeEventListener` 导致 `dispose` 报错；tab 切回时饮食/社区 FAB 可能停留在缩小态。修复后动态几何检查全部在屏内、控制台 0 error。
+- 历史：2026-12-15 完成 C 方案微信开发者工具模拟器验收；该视觉方案已由 V3 替代，历史截图见 `..\main\work\device-preview-20261214\c-theme\`，验收结论见 `..\main\docs\TESTING.md` 第 5.7 节。
 - 接口可用性由 `..\main\scripts\smoke-test.ps1` 覆盖（16 步，包含本小程序依赖的全部接口、社区发布/审核/举报/评论/删除、账号注销与令牌失效，其中拍照识图按是否配置视觉模型分别断言写入撤销链路与降级不写库）。
 - 真实 DeepSeek 文本与视觉模型已通过验收；仍需手机扫码完成真机摄像头取景、隐私授权和不同机型安全区实测。真实用户在线体验、线上准确率和更大规模标注统一列为后续工作。
-- 独立 GitHub Actions 工作流位于 `.github/workflows/ci.yml`；当 `mini/` 建立远程仓库并推送后，远端会自动执行静态校验与 11 项逻辑测试。当前目录尚未配置 Git remote，因此本机通过 `main/scripts/ci.ps1` 执行统一门禁。
+- 独立 GitHub Actions 工作流位于 `.github/workflows/ci.yml`；公开作品集仓库的 `mini/` 目录推送后，远端会自动执行静态校验与 11 项逻辑测试。本地 `mini/` 目录本身未初始化 Git remote，因此本机通过 `main/scripts/ci.ps1` 执行统一门禁。

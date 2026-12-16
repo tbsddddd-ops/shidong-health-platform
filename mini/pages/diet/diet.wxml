@@ -94,6 +94,11 @@
   </view>
 </view>
 
+<view class="ai-fab {{fabCompact ? 'is-compact' : ''}}" bindtap="goRecommendation" hover-class="surface-pressed" aria-role="button" aria-label="打开食动 AI 助手">
+  <image class="ai-fab-ring" src="/images/theme/ai-mascot.jpg" mode="aspectFill" />
+  <text class="ai-fab-ai">AI</text>
+</view>
+
 <view class="mask" wx:if="{{recordDialog || templateDialog || cloneDialog}}" bindtap="closeDialog"></view>
 
 <view class="sheet" wx:if="{{recordDialog}}">

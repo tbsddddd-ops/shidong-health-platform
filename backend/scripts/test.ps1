@@ -11,6 +11,7 @@ if (-not $maven) { throw "未找到 Maven，请将 mvn.cmd 加入 PATH。" }
 Push-Location $projectRoot
 try {
   & $maven '-Dskip.frontend=true' test
+  if ($LASTEXITCODE -ne 0) { throw "后端测试失败，退出码 $LASTEXITCODE" }
 } finally {
   Pop-Location
 }
@@ -18,7 +19,9 @@ try {
 Push-Location (Join-Path $projectRoot "frontend")
 try {
   npm.cmd test
+  if ($LASTEXITCODE -ne 0) { throw "PC 管理端测试失败，退出码 $LASTEXITCODE" }
   npm.cmd run build
+  if ($LASTEXITCODE -ne 0) { throw "PC 管理端构建失败，退出码 $LASTEXITCODE" }
 } finally {
   Pop-Location
 }

@@ -23,14 +23,20 @@
 
 <table>
   <tr>
-    <td align="center"><img src="showcase/screenshots/c-theme/01-login.png" width="190" alt="登录页"></td>
-    <td align="center"><img src="showcase/screenshots/c-theme/02-dashboard-top.png" width="190" alt="总览页"></td>
-    <td align="center"><img src="showcase/screenshots/c-theme/04-diet.png" width="190" alt="饮食页"></td>
-    <td align="center"><img src="showcase/screenshots/c-theme/05-fitness.png" width="190" alt="运动页"></td>
+    <td align="center"><img src="showcase/screenshots/v3-plog/01-login.png" width="190" alt="登录页"></td>
+    <td align="center"><img src="showcase/screenshots/v3-plog/04-dashboard-top.png" width="190" alt="总览页"></td>
+    <td align="center"><img src="showcase/screenshots/v3-plog/06-diet.png" width="190" alt="饮食页"></td>
+    <td align="center"><img src="showcase/screenshots/v3-plog/07-diet-records.png" width="190" alt="饮食记录操作"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="showcase/screenshots/v3-plog/08-fitness.png" width="190" alt="运动页"></td>
+    <td align="center"><img src="showcase/screenshots/v3-plog/10-community.png" width="190" alt="社区页"></td>
+    <td align="center"><img src="showcase/screenshots/v3-plog/12-profile.png" width="190" alt="我的页"></td>
+    <td align="center"><img src="showcase/screenshots/v3-plog/14-assistant.png" width="190" alt="AI 助手"></td>
   </tr>
 </table>
 
-小程序采用 **C · 专业运动实验室**深色视觉方案：页面 `#0B1012`、卡片 `#11191D`、主操作荧光绿 `#C7F464`，适配安全区与 88rpx 核心触控热区。
+小程序采用 **V3 · 食动 Plog** 暖色视觉方案：页面 `#FFF7F1`、卡片 `#FFFFFF`、主操作珊瑚橙 `#FF6B4A`，搭配紫 `#7C6CF0`、绿 `#22B573`、琥珀 `#F5A623` 辅助色，适配安全区与 88rpx 核心触控热区。图表实际渲染图见 `showcase/screenshots/v3-plog/16-chart-calorie.png` 至 `21-chart-fitness.png`。
 
 ## 核心功能
 
@@ -69,9 +75,9 @@ flowchart LR
 
 | 项目 | 当前结果 |
 |---|---|
-| 后端自动化测试 | 28 个测试类、98 项测试，0 失败 |
+| 后端自动化测试 | 28 个测试类、100 项测试，0 失败 |
 | PC 管理端 | 5 个测试文件、14 项通过，生产构建成功 |
-| 小程序 | 静态校验通过，11 项逻辑测试通过，预览包约 1.7 MB |
+| 小程序 | 静态校验通过，11 项逻辑测试通过，模拟器 8 页面动态验收通过，预览包约 1.5 MB |
 | 接口冒烟 | 16 步主链路通过，含举报、注销与旧令牌失效 |
 | 推荐离线评测 | 饮食 240 例、运动 120 例，安全硬约束错误 0 |
 | 离线排序指标 | 饮食 P@5 60.00%；运动 P@5 70.00% |
@@ -83,8 +89,8 @@ flowchart LR
 ```text
 .
 ├── backend/                       Spring Boot 后端、Vue 2 管理端、测试与部署模板
-├── mini/                          原生微信小程序用户端（C 方案）
-├── showcase/screenshots/c-theme/  最终模拟器验收截图
+├── mini/                          原生微信小程序用户端（V3 食动 Plog）
+├── showcase/screenshots/v3-plog/  V3 模拟器与图表验收截图
 └── .github/workflows/ci.yml       后端、管理端、小程序统一 CI
 ```
 

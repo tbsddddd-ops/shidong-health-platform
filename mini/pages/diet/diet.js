@@ -8,6 +8,7 @@ function emptyRecord(date) {
 }
 
 Page({
+  goRecommendation() { wx.navigateTo({ url: '/pages/recommendation/recommendation' }) },
   data: {
     meals: MEALS,
     date: today(),
@@ -35,7 +36,8 @@ Page({
     templateDate: today(),
     cloneDialog: false,
     cloneSource: {},
-    cloneDate: today()
+    cloneDate: today(),
+    fabCompact: false
   },
   onShow() {
     if (!getApp().ensureSession()) return
@@ -43,6 +45,19 @@ Page({
   },
   onPullDownRefresh() {
     this.loadReport().then(() => wx.stopPullDownRefresh())
+  },
+  // 滚动时把 AI 悬浮球缩成小尺寸，避免挡住记录右侧的热量与操作按钮；停下后恢复。
+  onPageScroll(event) {
+    const compact = Number((event && event.scrollTop) || 0) > 16
+    if (compact !== this.data.fabCompact) this.setData({ fabCompact: compact })
+    if (this.__fabTimer) clearTimeout(this.__fabTimer)
+    this.__fabTimer = null
+    if (compact) this.__fabTimer = setTimeout(() => { if (this.data.fabCompact) this.setData({ fabCompact: false }) }, 700)
+  },
+  onHide() {
+    if (this.__fabTimer) clearTimeout(this.__fabTimer)
+    this.__fabTimer = null
+    if (this.data.fabCompact) this.setData({ fabCompact: false })
   },
   onDateChange(event) {
     this.setData({ date: event.detail.value })

@@ -14,6 +14,8 @@ Page({
     dayOptions: DAY_OPTIONS,
     days: 7,
     loading: false,
+    dateText: '',
+    avatarText: '食',
     user: {},
     nutritionTrend: [],
     fitnessTrend: [],
@@ -33,17 +35,28 @@ Page({
     ecMacro: { lazyLoad: true },
     ecLoad: { lazyLoad: true },
     ecBody: { lazyLoad: true },
-    ecRecovery: { lazyLoad: true }
+    ecRecovery: { lazyLoad: true },
+    // 首屏右下角悬浮球会压住 Bento 的「发 Plog」，下滑超过阈值后再淡入。
+    fabVisible: false
   },
   onShow() {
     if (!getApp().ensureSession()) return
     this.__isVisible = true
-    this.setData({ chartsVisible: false }, () => this.load())
+    this.setData({ chartsVisible: false, dateText: this.buildDateText() }, () => this.load())
+  },
+  buildDateText() {
+    const now = new Date()
+    const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六']
+    return (now.getMonth() + 1) + '月' + now.getDate() + '日 · ' + weekdays[now.getDay()]
   },
   onHide() {
     this.__isVisible = false
     disposeCharts(this)
     this.setData({ chartsVisible: false })
+  },
+  onPageScroll(event) {
+    const visible = Number((event && event.scrollTop) || 0) > 80
+    if (visible !== this.data.fabVisible) this.setData({ fabVisible: visible })
   },
   onPullDownRefresh() {
     this.load().then(() => wx.stopPullDownRefresh())
@@ -100,8 +113,11 @@ Page({
     )
     const hasRecovery = (recovery.dates || []).length > 0
 
+    const displayName = String(user.nickname || user.username || '健康用户').trim() || '健康用户'
+    const avatarText = /[\u4e00-\u9fa5]/.test(displayName) ? displayName.slice(-1) : displayName.slice(0, 1).toUpperCase()
     this.setData({
       user,
+      avatarText,
       nutritionTrend,
       fitnessTrend,
       bodyTrend,
@@ -148,5 +164,7 @@ Page({
   },
   goDiet() { wx.switchTab({ url: '/pages/diet/diet' }) },
   goFitness() { wx.switchTab({ url: '/pages/fitness/fitness' }) },
+  goCommunity() { wx.switchTab({ url: '/pages/community/community' }) },
+  goCamera() { wx.navigateTo({ url: '/pages/camera/camera' }) },
   goRecommendation() { wx.navigateTo({ url: '/pages/recommendation/recommendation' }) }
 })

@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "总览",
+  "navigationBarTitleText": " ",
   "enablePullDownRefresh": true,
   "usingComponents": {
     "ec-canvas": "../../ec-canvas/ec-canvas"

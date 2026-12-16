@@ -26,8 +26,8 @@
 .camera-loading { position: fixed; left: 0; right: 0; bottom: calc(220rpx + env(safe-area-inset-bottom)); padding: 16rpx 0; color: #fff; background: rgba(0,0,0,.62); font-size: 23rpx; text-align: center; }
 .camera-pressed { opacity: .68; }
 
-/* C · 专业运动实验室 */
-.meal-chip-active { border-color: #C7F464; color: #0B1012; background: #C7F464; box-shadow: 0 0 20rpx rgba(199,244,100,.18); }
-.help-card { border-color: #26343A; background: #11191D; }
-.help-title { color: #F3F7F4; }
-.help-text { color: #C7D3CE; }
+/* V3：取景页保持深色取景，强调色换成珊瑚橙，说明卡沿用暖白 */
+.meal-chip-active { border-color: #FF6B4A; color: #FFFFFF; background: linear-gradient(120deg, #FF7A52, #F45D3F); box-shadow: 0 8rpx 18rpx rgba(244,93,63,.32), inset 0 1rpx 0 rgba(255,255,255,.28); font-weight: 700; }
+.help-card { border-color: #F5E5D9; background: #FFFFFF; box-shadow: 0 24rpx 56rpx rgba(40,18,10,.34); }
+.help-title { color: #33221B; }
+.help-text { color: #8C7164; }

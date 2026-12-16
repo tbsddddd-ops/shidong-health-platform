@@ -1,6 +1,6 @@
 <view class="login-page {{mode === 'register' ? 'login-page-register' : ''}}">
   <view class="login-hero">
-    <image class="login-hero-image" src="/images/theme/login-hero.jpg" mode="aspectFill" />
+    <image class="login-hero-image" src="/images/theme/plog-hero.jpg" mode="aspectFill" />
     <view class="login-hero-shade"></view>
     <view class="login-hero-copy">
       <view class="brand-mark">食</view>

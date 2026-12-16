@@ -1,4 +1,4 @@
-.diet-hero { padding-bottom: 24rpx; border-color: #e8f1ff; background: linear-gradient(145deg, #fff 0%, #fff 74%, #f3f8ff 100%); }
+.diet-hero { padding-bottom: 24rpx; border-color: #FFF0EA; background: linear-gradient(145deg, #fff 0%, #fff 74%, #FFF9F4 100%); }
 .diet-hero .field { margin-top: 14rpx; }
 .diet-primary-actions { margin-top: 22rpx; }
 .diet-primary-actions .btn:first-child { flex: 1.2; }
@@ -13,7 +13,7 @@
 .meal-group .list-item { padding: 18rpx 0; border-top-color: var(--line); }
 .meal-record .record-actions { margin-top: 8rpx; }
 .meal-record .record-actions .btn { min-width: 76rpx; }
-.food-list { height: 300rpx; margin-top: 12rpx; border: 1rpx solid #e2e2e8; border-radius: 14rpx; background: #f8f8fa; box-shadow: var(--shadow-inset); }
+.food-list { height: 300rpx; margin-top: 12rpx; border: 1rpx solid #F0DDD0; border-radius: 14rpx; background: #FFF9F4; box-shadow: var(--shadow-inset); }
 .food-row { display: flex; flex-direction: column; justify-content: center; min-height: 88rpx; padding: 12rpx 18rpx; border-bottom: 1rpx solid var(--line); }
 .food-active { background: var(--accent-tint); }
 .selected { margin-top: 12rpx; }
@@ -22,7 +22,10 @@
 .sheet .item-sub { margin-bottom: 8rpx; }
 
 /* C · 专业运动实验室 */
-.diet-hero { border-color: #26343A; background: linear-gradient(145deg, #11191D 0%, #11191D 72%, #182328 100%); }
-.advice-index { color: #C7F464; background: #18281F; }
-.food-list { border-color: #26343A; background: #11191D; }
-.food-active { background: #18281F; }
+.diet-hero { border-color: #F5E5D9; background: linear-gradient(145deg, #FFFFFF 0%, #FFFFFF 72%, #FDF1E9 100%); }
+.advice-index { color: #FF6B4A; background: #FFF0EA; }
+.food-list { border-color: #F5E5D9; background: #FFFFFF; }
+.food-active { background: #FFF0EA; }
+
+/* V3：给 AI 悬浮球留出底部空间 */
+.page-body { padding-bottom: calc(200rpx + env(safe-area-inset-bottom)); }

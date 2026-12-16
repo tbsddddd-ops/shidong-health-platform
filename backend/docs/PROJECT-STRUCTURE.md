@@ -37,10 +37,10 @@
 | `.gitignore` | — | 忽略 `target/`、`frontend/node_modules/`、`frontend/dist/`、`.env`、`*.log` 等 |
 | `.git/` | 154.9 MB | Git 仓库历史 |
 | `docs/` | 14.4 MB | 项目文档与截图（见第 8 节） |
-| `deliverables/` | 4.4 MB | 交付物：`defense_ppt/`（答辩 PPT）、登录页与仪表盘截图 |
+| `deliverables/` | 4.4 MB+ | 已入库：`evaluation/` 关键评测材料与原始截图；`defense_ppt/`、`redesign-20261215/`、`ui-redesign-20261216/` 为本地答辩/设计参考，不随主仓库提交 |
 | `scripts/` | — | 启动、测试、CI、备份、冒烟与模型验收脚本（见第 7 节） |
 | `.github/workflows/ci.yml` | — | 当前 Git 仓库内后端真实 MySQL 测试与 PC 管理端测试/构建/依赖审计 |
-| `work/` | 17.6 MB | 开发过程产物：界面验证截图（`ui-screenshots`、`ui-mobile`、`landing-validation`、`prompt-*-validation`）与设计参考素材 `reference-assets` |
+| `work/` | 17.6 MB | 本地开发过程产物（默认忽略、不进入 Git）：界面验证截图（`ui-screenshots`、`ui-mobile`、`landing-validation`、`prompt-*-validation`）与设计参考素材 `reference-assets` |
 | `target/` | 62.8 MB | Maven 构建产物，含可执行 Jar（**可再生成**） |
 
 > 说明：根目录曾经存在的 `tmp/`（441 MB 无头浏览器调试 profile 与截图）已于 2026-09-17 删除；它是纯临时产物，需要时可重建，不要提交。

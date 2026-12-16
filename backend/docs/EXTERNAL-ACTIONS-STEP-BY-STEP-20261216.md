@@ -28,20 +28,25 @@
 - `/etc/shidong/api.env` 权限为 `600 root:root`，行内临时管理员变量已删除。
 - DeepSeek API Key 已写入服务器并完成真实调用：`replySource=大语言模型 API`，`ai_usage` 记录 token 与估算费用，`ai_budget_month.reserved` 正常归零。
 - 微信 AppSecret 已写入服务器，开发者工具真实 `wx.login` 已登录成功并进入总览页；验收账号已注销。
+- 163 邮箱 SMTP 已登录并实发测试邮件成功。
+- 域名 `shidongfit.online` 已购买并正常，`api.shidongfit.online` 已解析到服务器。
+- Let's Encrypt HTTPS 证书已由 Certbot 签发并启用自动续期。
+- 公网 Nginx 只转发 `/api/`，`/api/user/admin/` 与 `/` 返回 404；PC 管理端只通过 SSH 隧道访问本地 8080。
+- GitHub 公开作品集已清理重建，历史中不含三套视觉方案、密钥或个人路径，CI 通过。
 
-### 暂缓待办（域名链路）
+### 待完成（上线审核）
 
-- 域名为 `shidongfit.online`，当前卡在域名实名信息模板审批，尚未完成购买。
-- 域名购买、DNS `api` A 记录、网站 ICP 备案、小程序备案、SSL 证书、微信 request 合法域名和 Nginx HTTPS 整条链路暂缓。
-- 域名模板审核通过后，从本文第 1 步“购买域名并配置 DNS”继续，再执行第 2、6、8.2 步；在 HTTPS 完成前不要对外宣传系统已上线。
+- 网站 ICP 备案与小程序备案仍需在腾讯云/微信公众平台完成并等待审核。
+- 微信公众平台还需把 `https://api.shidongfit.online` 加入 request 合法域名并更新隐私保护指引。
+- 小程序代码仍需上传版本并提交微信审核。
+- COS 备份、云监控告警尚未配置。
 
 ### 下一步可独立完成
 
 - 微信隐私保护指引在公众平台的最终提交
-- 邮箱 SMTP 验证码实发
+- 微信 request 合法域名配置与小程序提审
 - COS 备份和恢复演练
 - 云监控告警
-- GitHub 公开作品集
 
 ## 第 1 步：腾讯云实名认证、服务器和域名
 
@@ -616,18 +621,20 @@ git push gitee main
 
 ```bash
 sudo systemctl status shidong-api nginx mysql --no-pager
-curl -I https://<DOMAIN>/
+curl -i https://<DOMAIN>/api/user/me
+curl -i https://<DOMAIN>/api/user/admin/users
+curl -i https://<DOMAIN>/
 sudo ss -lntp
 ```
 
-通过标准：三个服务 active；HTTPS 返回 200；防火墙公网只开放 22/80/443。
+通过标准：三个服务 active；普通 API 返回 401 统一 JSON，管理员接口与根路径返回 404；防火墙公网只开放 22/80/443。
 
 ### 14.2 PC 管理员
 
-1. 浏览器访问 `https://<DOMAIN>/`。
-2. 用新库管理员 `admin` 和启动时设置的 `ADMIN_INITIAL_PASSWORD` 登录。
-3. 检查用户管理分页、内容审核页和举报队列能加载。
-4. 验收后如果曾把 `ADMIN_INITIAL_PASSWORD` 留在 api.env，将其删除并重启；管理员记录已持久化，不依赖该变量。
+1. 在笔记本 PowerShell 建立 SSH 隧道：`ssh -i $key -N -L 127.0.0.1:8080:127.0.0.1:8080 ubuntu@<SERVER_IP>`。
+2. 浏览器访问 `http://127.0.0.1:8080/`，不要访问公网根路径。
+3. 用新库管理员 `admin` 和已轮换的新密码登录。
+4. 检查用户管理分页、内容审核页和举报队列能加载。
 
 ### 14.3 小程序核心功能
 
@@ -679,7 +686,7 @@ sudo systemctl stop shidong-api
 sudo /usr/local/sbin/shidong-backup-mysql
 sudo install -o shidong -g shidong -m 640 /tmp/health-fitness-platform-1.0.0.jar /opt/shidong/app/health-fitness-platform-1.0.0.jar
 sudo systemctl start shidong-api
-curl -I https://<DOMAIN>/
+curl -i https://<DOMAIN>/api/user/me
 ```
 
 回滚时把上一版 Jar 重新安装回 `/opt/shidong/app/` 并启动；数据库结构变更前必须先做备份，不要用旧 Jar 强行连接已升级但结构不兼容的数据库。

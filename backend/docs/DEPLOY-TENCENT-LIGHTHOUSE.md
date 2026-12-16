@@ -36,10 +36,13 @@ sudo chown root:root /etc/shidong/api.env
 sudo systemctl daemon-reload
 sudo systemctl enable --now shidong-api nginx
 sudo nginx -t
-curl -I https://api.example.com/
+curl -i https://api.example.com/api/user/me
+curl -i https://api.example.com/
 ```
 
 安全组只开放 22、80、443；8080 和 3306 不对外开放。生产环境必须保留 `SERVER_ADDRESS=127.0.0.1`、`DB_HOST=127.0.0.1`。
+
+Nginx 只公开小程序所需的 `/api/`；`/api/user/admin/` 与 `/` 返回 404。PC 管理端不提供公网入口，管理员在笔记本建立 `ssh -L 127.0.0.1:8080:127.0.0.1:8080 ubuntu@服务器IP` 后访问 `http://127.0.0.1:8080/`。
 
 ## 4. 数据备份
 
